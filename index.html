@@ -1,14 +1,824 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>测试水平</title><style>*{box-sizing:border-box}body{margin:0;font-family:Arial,"Microsoft YaHei",sans-serif;background:#f6f7fb;color:#1f2937}.page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}.panel{width:100%;max-width:760px;background:white;border:1px solid #e5e7eb;border-radius:8px;padding:28px;box-shadow:0 12px 30px #0f172a14}h1{margin:0 0 20px;font-size:30px}.meta{margin:0 0 16px;color:#667085;line-height:1.6}label{display:block;margin:16px 0 8px;font-weight:700}input,textarea{width:100%;padding:13px 14px;border:1px solid #cfd4dc;border-radius:6px;font-size:17px}textarea{min-height:130px;resize:vertical;line-height:1.6}.options{display:grid;gap:10px;margin-top:18px}button{border:1px solid #cfd4dc;border-radius:6px;background:white;color:#1f2937;cursor:pointer;font-size:17px;min-height:48px;padding:12px 14px;text-align:left}button:hover{border-color:#2563eb;background:#eff6ff}.primary{margin-top:20px;width:100%;text-align:center;font-weight:700;color:white;border-color:#2563eb;background:#2563eb}.primary:hover{background:#1d4ed8;color:white}.question{font-size:22px;line-height:1.5;margin:16px 0}.topline{display:flex;justify-content:space-between;gap:14px;color:#667085;font-weight:700}.timer{color:#b42318}.result{white-space:pre-line;font-size:18px;line-height:1.8}.error{margin-top:10px;color:#b42318;min-height:22px}.study-box{margin-top:18px;padding:16px;border:1px solid #dbe3ef;border-radius:8px;background:#f8fafc;line-height:1.8;white-space:pre-line}@media(max-width:560px){.page{align-items:stretch;padding:0}.panel{min-height:100vh;border:0;border-radius:0;box-shadow:none;padding:22px 16px}h1{font-size:26px}.question{font-size:20px}button{width:100%;font-size:16px}}</style></head><body><main class="page"><section class="panel" id="app"></section></main><script>const W=[["基础单词","入门",[["apple ","苹果"],["book ","书"],["water ","水"],["food ","食物"],["school ","学校"],["teacher ","老师"],["student ","学生"],["home ","家"],["friend ","朋友"],["family ","家人"],["morning ","早晨"],["night ","夜晚"],["red ","红色的"],["blue ","蓝色的"],["big ","大的"],["small ","小的"],["open ","打开"],["close ","关闭"],["happy ","高兴的"],["sad ","伤心的"]]],["基础单词","初级",[["run ","跑"],["walk ","走路"],["read ","阅读"],["write ","写"],["listen ","听"],["speak ","说话"],["learn ","学习"],["help ","帮助"],["clean ","清洁"],["carry ","携带"],["buy ","购买"],["sell ","出售"],["start ","开始"],["finish ","完成"],["easy ","容易的"],["hard ","困难的"],["early ","早的"],["late ","晚的"],["near ","附近的"],["far ","远的"]]],["基础单词","初中 / A2",[["borrow ","借入"],["return ","归还"],["travel ","旅行"],["arrive ","到达"],["leave ","离开"],["choose ","选择"],["remember ","记得"],["forget ","忘记"],["practice ","练习"],["healthy ","健康的"],["careful ","小心的"],["different ","不同的"],["usually ","通常"],["because ","因为"],["weather ","天气"],["holiday ","假期"],["market ","市场"],["subject ","科目"],["problem ","问题"],["answer ","答案"]]],["基础单词","中级",[["important ","重要的"],["popular ","受欢迎的"],["possible ","可能的"],["necessary ","必要的"],["modern ","现代的"],["simple ","简单的"],["similar ","相似的"],["serious ","严肃的"],["common ","常见的"],["special ","特别的"],["improve ","改善"],["prepare ","准备"],["explain ","解释"],["describe ","描述"],["decide ","决定"],["continue ","继续"],["protect ","保护"],["include ","包括"],["increase ","增加"],["reduce ","减少"]]],["进阶单词","高中 / B1",[["efficient ","高效的"],["valuable ","有价值的"],["creative ","有创造力的"],["flexible ","灵活的"],["reliable ","可靠的"],["accurate ","准确的"],["available ","可获得的"],["complex ","复杂的"],["specific ","具体的"],["general ","一般的"],["benefit ","好处"],["method ","方法"],["process ","过程"],["resource ","资源"],["evidence ","证据"],["challenge ","挑战"],["support ","支持"],["require ","需要"],["compare ","比较"],["respond ","回应"]]],["进阶单词","高中 / B1-B2",[["consequence ","后果"],["context ","语境"],["approach ","方法"],["factor ","因素"],["impact ","影响"],["strategy ","策略"],["capacity ","能力"],["priority ","优先事项"],["attitude ","态度"],["feature ","特征"],["maintain ","维持"],["adapt ","适应"],["evaluate ","评估"],["interpret ","解释"],["participate ","参与"],["contribute ","贡献"],["generate ","产生"],["identify ","识别"],["establish ","建立"],["indicate ","表明"]]],["进阶单词","大学 / B2",[["ambiguous ","模糊不清的"],["substantial ","大量的"],["consistent ","一致的"],["sustainable ","可持续的"],["abstract ","抽象的"],["relevant ","相关的"],["considerable ","相当大的"],["inevitable ","不可避免的"],["fundamental ","根本的"],["temporary ","暂时的"],["perspective ","视角"],["assumption ","假设"],["framework ","框架"],["implication ","影响，含义"],["innovation ","创新"],["criterion ","标准"],["phenomenon ","现象"],["component ","组成部分"],["dimension ","方面"],["transition ","转变"]]],["高阶单词","B2-C1",[["prevalent ","普遍的"],["notion ","观念"],["derive ","获得，源自"],["contrast ","对比"],["compound ","加重，使复杂化"],["inhibit ","抑制"],["resolve ","解决"],["allocate ","分配"],["justify ","证明……合理"],["infer ","推断"],["mediate ","调解，影响"],["retain ","保留"],["substitute ","替代品"],["valid ","有效的"],["bias ","偏见"],["scope ","范围"],["adaptation ","适应"],["constraint ","限制"],["domain ","领域"],["exposure ","接触，暴露"]]],["高阶单词","雅思 7.5-8.5",[["mitigate ","减轻"],["corroborate ","证实"],["delineate ","阐明"],["scrutinize ","仔细审查"],["exacerbate ","加剧"],["plausible ","似乎合理的"],["coherent ","连贯的"],["implicit ","隐含的"],["empirical ","实证的"],["contingent ","取决于……的"],["ideological ","意识形态的"],["robust ","稳健的"],["synthesis ","综合"],["disparity ","差异"],["paradigm ","范式"],["equivocal ","模棱两可的"],["salient ","突出的"],["pervasive ","普遍存在的"],["rigorous ","严密的"],["contentious ","有争议的"]]],["高阶单词","雅思 9 挑战",[["elliptical ","省略含蓄的"],["incisive ","犀利的"],["terse ","简洁的"],["dubious ","可疑的"],["dichotomy ","二分法"],["indispensable ","不可或缺的"],["counterintuitive ","违反直觉的"],["opaque ","难懂的"],["latent ","潜在的"],["ambivalent ","矛盾的"],["replete ","充满的"],["profound ","深刻的"],["conflate ","混为一谈"],["presuppose ","预设"],["pejorative ","贬义的"],["expedient ","权宜的"],["tenuous ","站不住脚的"],["intractable ","棘手的"],["idiosyncratic ","独特的"],["ostensibly ","表面上"]]]],S=[["基础语境词义","A2-B1",[["I have a cold, so I will stay at home.","cold","感冒"],["Can you give me a hand with this box?","hand","帮助"],["The story takes place in London.","place","地点，发生地"],["She is the head of the school.","head","负责人"],["The train was late again.","late","迟到的，晚点的"],["Please keep your room clean.","keep","保持"],["He found the math problem hard.","hard","困难的"],["The children made a lot of noise.","made","制造"],["We took a short break after lunch.","break","休息"],["This coat is light but warm.","light","轻的"],["The answer is right.","right","正确的"],["She left her keys on the table.","left","留下"],["The class is over at five.","over","结束"],["He drew a line on the paper.","line","线"],["The shop is open on Sundays.","open","营业的"],["I can hardly hear you.","hardly","几乎不"],["They moved to a new flat.","flat","公寓"],["The game ended in a draw.","draw","平局"],["She has a kind heart.","kind","善良的"],["The film was a big hit.","hit","成功的事物"]]],["基础语境词义","雅思 5 左右",[["The new rule may affect many families.","affect","影响"],["Please book a table for tonight.","book","预订"],["She runs a small shop near school.","runs","经营"],["The light is very bright in this room.","bright","明亮的"],["He missed the bus this morning.","missed","错过"],["This box is too heavy to carry.","carry","搬，拿"],["The teacher marked the test carefully.","marked","批改"],["Can you turn down the music?","turn down","调低"],["The baby is sound asleep.","sound","熟睡的"],["We need to save water at home.","save","节约"],["She picked a blue dress.","picked","选择"],["The train leaves at six.","leaves","出发"],["He broke the glass by accident.","broke","打碎"],["The room faces the park.","faces","面向"],["I will check your answer later.","check","检查"],["This phone costs too much.","costs","花费"],["The soup tastes salty.","tastes","尝起来"],["They held a party yesterday.","held","举办"],["She raised her hand.","raised","举起"],["The road is clear now.","clear","畅通的"]]],["语境词义","雅思 6 左右",[["The company decided to address the problem immediately.","address","处理，解决"],["The article covers several environmental issues.","covers","涉及"],["The teacher pointed out a common mistake.","pointed out","指出"],["The plan worked well in practice.","practice","实际情况"],["The bank raised interest rates again.","interest","利息"],["The medicine has a strong effect.","effect","效果"],["They reached an agreement after talks.","reached","达成"],["The course is designed for beginners.","designed","设计"],["The research focused on young learners.","focused on","关注"],["The speaker made a strong point.","point","观点"],["The meeting will take place online.","take place","举行"],["The city is home to many artists.","home to","所在地"],["This issue remains important.","remains","仍然是"],["The rule applies to all students.","applies","适用于"],["The story is based on real events.","based on","基于"],["The data shows a clear pattern.","pattern","模式"],["The team carried out a survey.","carried out","实施"],["She set up a new project.","set up","建立"],["The result depends on many factors.","depends on","取决于"],["They called for better safety rules.","called for","要求"]]],["语境词义","雅思 6.5 左右",[["The evidence is compelling, but further research is needed.","compelling","有说服力的"],["The policy has broad implications for schools.","implications","影响，含义"],["The author challenges a common assumption.","assumption","假设"],["The data supports this interpretation.","interpretation","解释"],["The program aims to promote equality.","promote","促进"],["The results are consistent with earlier studies.","consistent","一致的"],["The city adopted a new transport strategy.","adopted","采用"],["The report highlights several risks.","highlights","强调"],["The method is not entirely reliable.","reliable","可靠的"],["The issue requires careful consideration.","consideration","考虑"],["The change reflects wider social trends.","reflects","反映"],["The study examined consumer behaviour.","examined","研究"],["The proposal received mixed reactions.","mixed","褒贬不一的"],["The company expanded its operations abroad.","operations","业务"],["The solution is practical but costly.","practical","实际可行的"],["The argument lacks sufficient evidence.","sufficient","足够的"],["The findings reveal a major difference.","reveal","揭示"],["The design allows for future changes.","allows for","考虑到，允许"],["The policy seeks to reduce inequality.","seeks","试图"],["The problem is linked to poor planning.","linked to","与……有关"]]],["语境词义","雅思 7 左右",[["The report offers a nuanced account of migration.","nuanced","有细微差别的"],["The writer adopts a cautious tone.","cautious","谨慎的"],["The evidence points to a complex relationship.","points to","表明"],["The policy may reinforce existing inequalities.","reinforce","强化"],["The argument rests on limited data.","rests on","基于"],["The benefits are unevenly distributed.","distributed","分配"],["The findings challenge conventional wisdom.","conventional","传统的"],["The approach is feasible in urban areas.","feasible","可行的"],["The trend is particularly pronounced among teenagers.","pronounced","明显的"],["The system is vulnerable to external shocks.","vulnerable","脆弱的"],["The distinction is often overlooked.","overlooked","忽视"],["The essay draws on historical examples.","draws on","利用"],["The results vary across regions.","vary","变化"],["The claim is difficult to verify.","verify","证实"],["The reform triggered public debate.","triggered","引发"],["The plan places emphasis on prevention.","emphasis","重点"],["The theory accounts for these differences.","accounts for","解释"],["The evidence remains inconclusive.","inconclusive","无定论的"],["The author questions the underlying logic.","underlying","潜在的"],["The policy generated unintended outcomes.","unintended","非预期的"]]],["语境词义","雅思 7.5 左右",[["The committee reached a tentative conclusion.","tentative","暂定的"],["The evidence is fragmentary but useful.","fragmentary","零碎的"],["The proposal is viable only under strict conditions.","viable","可行的"],["The reforms were implemented incrementally.","incrementally","逐步地"],["The author's position is somewhat qualified.","qualified","有保留的"],["The explanation is plausible but incomplete.","plausible","似乎合理的"],["The results should be interpreted cautiously.","cautiously","谨慎地"],["The policy has marginal benefits.","marginal","微小的"],["The debate hinges on definitions.","hinges on","取决于"],["The data reveals a subtle shift.","subtle","细微的"],["The argument is undermined by weak evidence.","undermined","削弱"],["The trend appears to be transient.","transient","短暂的"],["The framework is applicable across contexts.","applicable","适用的"],["The conclusion is provisional.","provisional","临时的"],["The response was disproportionate.","disproportionate","不成比例的"],["The study controls for age and income.","controls for","控制变量"],["The theory is open to revision.","revision","修正"],["The issue is embedded in local culture.","embedded","深植于"],["The solution requires sustained effort.","sustained","持续的"],["The interpretation is defensible.","defensible","站得住脚的"]]],["语境词义","雅思 8 左右",[["Her criticism was trenchant but not unfair.","trenchant","尖锐有力的"],["The article exposes a pervasive problem.","pervasive","普遍存在的"],["The author makes a salient observation.","salient","突出的"],["The policy may exacerbate social tensions.","exacerbate","加剧"],["The report scrutinizes the official data.","scrutinizes","仔细审查"],["The evidence corroborates the witness's account.","corroborates","证实"],["The distinction is not merely semantic.","semantic","语义上的"],["The analysis is grounded in empirical evidence.","empirical","实证的"],["The reforms produced a paradoxical outcome.","paradoxical","自相矛盾的"],["The explanation is conceptually coherent.","coherent","连贯的"],["The policy was met with skepticism.","skepticism","怀疑"],["The measure aims to mitigate risk.","mitigate","减轻"],["The argument contains an implicit assumption.","implicit","隐含的"],["The consequences are difficult to quantify.","quantify","量化"],["The debate reveals ideological divisions.","ideological","意识形态的"],["The conclusion follows from the premises.","premises","前提"],["The model simplifies a messy reality.","messy","复杂混乱的"],["The benefits are contingent on funding.","contingent on","取决于"],["The essay critiques consumer culture.","critiques","批判"],["The claim warrants closer examination.","warrants","值得"]]],["高阶语境词义","雅思 8.5 左右",[["The speaker gave a cogent defence of the proposal.","cogent","有说服力的"],["The paper delineates three competing theories.","delineates","勾勒，阐明"],["The author conflates correlation with causation.","conflates","混为一谈"],["The findings challenge the dominant paradigm.","paradigm","范式"],["The policy generated considerable controversy.","controversy","争议"],["The argument is logically rigorous.","rigorous","严密的"],["The evidence is equivocal.","equivocal","模棱两可的"],["The essay synthesizes several perspectives.","synthesizes","综合"],["The analysis reveals structural disparities.","disparities","差异"],["The author draws a nuanced inference.","inference","推断"],["The reform was politically expedient.","expedient","权宜的"],["The narrative is deliberately understated.","understated","克制的"],["The approach is analytically robust.","robust","稳健的"],["The term is used pejoratively.","pejoratively","贬义地"],["The conclusion is not self-evident.","self-evident","不证自明的"],["The reasoning is internally consistent.","internally","内部地"],["The evidence invites a different reading.","reading","解读"],["The argument presupposes shared values.","presupposes","预设"],["The response was measured and precise.","measured","克制的"],["The essay foregrounds ethical concerns.","foregrounds","突出"]]],["高阶语境词义","雅思 8.75 左右",[["The argument is tenuous when examined closely.","tenuous","站不住脚的"],["The policy has ostensibly noble aims.","ostensibly","表面上"],["The evidence renders the claim untenable.","untenable","难以成立的"],["The essay is marked by analytical sophistication.","sophistication","复杂精妙"],["The author offers a qualified endorsement.","endorsement","支持"],["The distinction is subtle but consequential.","consequential","重要的"],["The theory has considerable explanatory power.","explanatory","解释性的"],["The response was proportionate to the risk.","proportionate","相称的"],["The passage contains an oblique reference to history.","oblique","间接的"],["The writer resists a deterministic account.","deterministic","决定论的"],["The claim is predicated on fragile assumptions.","predicated on","基于"],["The analysis exposes methodological limitations.","methodological","方法上的"],["The conclusion is intellectually defensible.","intellectually","在理智上"],["The critique avoids polemical language.","polemical","论战性的"],["The evidence gives the argument traction.","traction","影响力，推进力"],["The interpretation is deliberately open-ended.","open-ended","开放式的"],["The author deploys irony sparingly.","sparingly","少量地"],["The premise is intuitively appealing.","premise","前提"],["The account is rich but not exhaustive.","exhaustive","详尽的"],["The essay negotiates several competing claims.","negotiates","处理，协调"]]],["高阶语境词义","雅思 9 挑战",[["The author's argument is cogent, albeit somewhat elliptical.","elliptical","省略含蓄的"],["The critique is incisive yet restrained.","incisive","犀利的"],["The prose is terse but suggestive.","terse","简洁的"],["The claim rests on a dubious inference.","dubious","可疑的"],["The argument is undermined by a false dichotomy.","dichotomy","二分法"],["The author interrogates the notion of progress.","interrogates","质疑，审视"],["The distinction is analytically indispensable.","indispensable","不可或缺的"],["The evidence is marshalled with considerable subtlety.","marshalled","有条理地组织"],["The conclusion seems counterintuitive.","counterintuitive","违反直觉的"],["The text alludes to earlier philosophical debates.","alludes","暗指"],["The policy's rationale is opaque.","opaque","不透明的，难懂的"],["The essay offers a terse synthesis.","synthesis","综合"],["The argument exposes a latent contradiction.","latent","潜在的"],["The author's stance is deliberately ambivalent.","ambivalent","矛盾的"],["The interpretation is theoretically contentious.","contentious","有争议的"],["The passage is replete with irony.","replete","充满的"],["The analysis resists simplistic conclusions.","resists","抵制，避免"],["The implication is profound but understated.","profound","深刻的"],["The claim is couched in cautious language.","couched","以……表达"],["The argument turns on a subtle semantic distinction.","turns on","取决于"]]]],accessCode="test2026",shortTimeLimit=10,longTimeLimit=20,dailyNewWordCount=20,reviewDays=[1,2,4,7,15,30],systemWordBanks={L0:["apple","book","water","food","school","teacher","student","happy","sad","big","small","red","blue","morning","night","family","friend","home","open","close"],L1:["borrow","travel","healthy","important","because","usually","arrive","practice","remember","choose","different","problem","answer","listen","careful","simple","market","holiday","subject","weather"],L2:["efficient","consequence","benefit","require","support","increase","reduce","compare","context","culture","method","effect","improve","resource","evidence","challenge","average","process","response","specific"],L3:["ambiguous","nuanced","tentative","substantial","interpret","criteria","framework","perspective","assumption","sustainable","evaluate","implication","consistent","capacity","priority","innovation","contrast","compound","adapt","reflect"],L4:["cogent","elliptical","trenchant","albeit","mitigate","corroborate","delineate","paradigm","conflate","salient","pervasive","equivocal","exacerbate","scrutinize","plausible","proliferate","disparity","inference","contingent","synthesis"]};let accessGranted=false,userName="",gender="",currentIndex=0,quizQuestions=[],correctCount=0,answerTimes=[],wrongTypeCounts={},questionStartTime=0,remainingSeconds=shortTimeLimit,timerId=null,lastLevel="";const app=document.getElementById("app"),L=["A","B","C","D"];function opts(c,g,i){let w=g.map(x=>x.at(-1)).filter(x=>x!==c).slice(0,3),a=[c,...w],s=i%4,b=a.slice(s).concat(a.slice(0,s));return Object.fromEntries(L.map((k,j)=>[k,b[j]]))}function buildQuizQuestions(){return[...W.map(g=>[0,...g]),...S.map(g=>[1,...g])].map(g=>{let[k,t,l,items]=g,i=Math.floor(Math.random()*items.length),it=items[i],c=it.at(-1),o=opts(c,items,i),a=L.find(k=>o[k]===c);return k?{question:`句子：${it[0]} 这里 ${it[1]} 的意思是？`,options:o,answer:a,type:t,level:l}:{question:`单词 ${it[0]} 的意思是？`,options:o,answer:a,type:t,level:l}})}function stopTimer(){if(timerId)clearInterval(timerId);timerId=null}function limit(){return currentIndex<10?shortTimeLimit:longTimeLimit}function showAccessPage(){stopTimer();app.innerHTML=`<h1>测试水平</h1><p class="meta">请输入访问码后开始测试。</p><label for="accessInput">访问码：</label><input id="accessInput" placeholder="请输入访问码"><button class="primary" onclick="checkAccessCode()">进入测试</button><div class="error" id="accessError"></div>`;document.getElementById("accessInput").focus()}function checkAccessCode(){let v=document.getElementById("accessInput").value.trim();if(v!==accessCode){document.getElementById("accessError").textContent="访问码不正确。";return}accessGranted=true;showStartPage()}function isValidEnglishName(n){return /^[A-Za-z ]+$/.test(n.trim())}function showStartPage(){if(!accessGranted)return showAccessPage();stopTimer();app.innerHTML=`<h1>测试水平</h1><p class="meta">共 20 道题：每个难度档位有 20 道备选题，系统随机抽 1 道；前 10 题测单词，每题 10 秒；后 10 题测句子语境词义，每题 20 秒；难度从基础到雅思 9 分。</p><label for="nameInput">给自己取一个英文名吧：</label><input id="nameInput" placeholder="例如 Aily / Kevin"><label>请选择性别：</label><div class="options"><button onclick="chooseGender('男')">A. 男</button><button onclick="chooseGender('女')">B. 女</button></div><div class="error" id="startError"></div>`;document.getElementById("nameInput").focus()}function chooseGender(g){let n=document.getElementById("nameInput").value.trim(),e=document.getElementById("startError");if(!n)return e.textContent="请先输入英文名。";if(!isValidEnglishName(n))return e.textContent="英文名只能使用英文字母和空格。";userName=n;gender=g;currentIndex=0;correctCount=0;answerTimes=[];wrongTypeCounts={};quizQuestions=buildQuizQuestions();showQuestionPage()}function startTimer(){remainingSeconds=limit();questionStartTime=Date.now();timerId=setInterval(()=>{remainingSeconds--;let t=document.getElementById("timer");if(t)t.textContent=`剩余 ${remainingSeconds} 秒`;if(remainingSeconds<=0)submitAnswer("")},1000)}function showQuestionPage(){stopTimer();let q=quizQuestions[currentIndex];app.innerHTML=`<div class="topline"><span>第 ${currentIndex+1} / ${quizQuestions.length} 题 · ${q.level}</span><span class="timer" id="timer">剩余 ${limit()} 秒</span></div><p class="meta">题型：${q.type}</p><div class="question">${q.question}</div><div class="options">${L.map(k=>`<button onclick="submitAnswer('${k}')">${k}. ${q.options[k]}</button>`).join("")}</div>`;startTimer()}function submitAnswer(a){if(!timerId&&a)return;let max=limit();stopTimer();let q=quizQuestions[currentIndex],used=Math.min((Date.now()-questionStartTime)/1000,max);answerTimes.push(used);if(a===q.answer)correctCount++;else wrongTypeCounts[q.type]=(wrongTypeCounts[q.type]||0)+1;currentIndex++;currentIndex<quizQuestions.length?showQuestionPage():showResultPage()}function getLevel(x){if(x<30)return"L0";if(x<50)return"L1";if(x<70)return"L2";if(x<85)return"L3";return"L4"}function getWeakTypes(){let m=Math.max(0,...Object.values(wrongTypeCounts));return Object.keys(wrongTypeCounts).filter(k=>wrongTypeCounts[k]===m&&m>0)}function getSuggestion(l,w){let base={L0:"建议先学习最常见的基础单词，每天少量反复记忆。",L1:"建议继续扩大基础词汇量，并用简单例句理解单词。",L2:"已经有一定词汇基础，建议开始练习一词多义和常见搭配。",L3:"词义理解较好，建议多读短文，在真实语境中判断单词含义。",L4:"表现很好，建议阅读雅思 8-9 分段文章，训练抽象词义和复杂语境判断。"}[l],weak=w.length?w.join("、"):"暂无明显薄弱题型";return base+" 当前可重点关注："+weak+"。"}function getDailyWordPlan(l){return{L0:"每天 20 个入门高频词，例如生活、数字、颜色、食物类单词。",L1:"每天 20 个基础常用词，例如校园、家庭、日常动作类单词。",L2:"每天 20 个中级核心词，例如常见搭配、一词多义和阅读高频词。",L3:"每天 20 个进阶学术词，例如抽象名词、态度词和议论文常用词。",L4:"每天 20 个雅思 8-9 分难度词，例如精确表达、学术写作和复杂语境词。"}[l]}function today(){let d=new Date;return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}function key(){return"wordPlans:"+userName.toLowerCase()}function loadPlans(){try{return JSON.parse(localStorage.getItem(key())||"[]")}catch(e){return[]}}function savePlans(p){localStorage.setItem(key(),JSON.stringify(p))}function days(a,b){return Math.round((new Date(b+"T00:00:00")-new Date(a+"T00:00:00"))/86400000)}function dueWords(){let t=today(),r=[];loadPlans().forEach(p=>{if(reviewDays.includes(days(p.date,t)))r=r.concat(p.words)});return r}function fmt(w){return w.length?w.join("、"):"暂无需要复习的旧词。"}function sysWords(){return systemWordBanks[lastLevel].slice(0,dailyNewWordCount)}function saveTodayWords(words,source){let t=today(),p=loadPlans().filter(x=>x.date!==t);p.push({date:t,level:lastLevel,source,words});savePlans(p);showWordPlanPage("今日单词已保存。明天打开本页面时，会提醒你复习今天的 20 个单词。")}function useSystemWords(){saveTodayWords(sysWords(),"系统词库")}function useCustomWords(){let e=document.getElementById("wordError"),words=document.getElementById("customWords").value.split(/[\s,，、]+/).map(x=>x.trim()).filter(Boolean).slice(0,dailyNewWordCount);if(!words.length)return e.textContent="请至少输入 1 个单词。";saveTodayWords(words,"自己设置")}function showWordPlanPage(msg=""){let r=dueWords(),s=sysWords(),mh=msg?`<div class="study-box">${msg}</div>`:"";app.innerHTML=`<h1>今日背词计划</h1><p class="meta">根据你的等级 ${lastLevel}，每天学习 ${dailyNewWordCount} 个新词。单词数量固定，难度跟随等级变化。</p><div class="study-box">今日需要复习的旧词：
-${fmt(r)}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>测试水平</title>
+  <meta name="theme-color" content="#2563eb">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, "Microsoft YaHei", sans-serif;
+      background: #f6f7fb;
+      color: #1f2937;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .panel {
+      width: 100%;
+      max-width: 760px;
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 28px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    h1 {
+      margin: 0 0 20px;
+      font-size: 30px;
+    }
+
+    .meta {
+      margin: 0 0 16px;
+      color: #667085;
+      line-height: 1.6;
+    }
+
+    label {
+      display: block;
+      margin: 16px 0 8px;
+      font-weight: 700;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #cfd4dc;
+      border-radius: 6px;
+      font-size: 17px;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    button {
+      border: 1px solid #cfd4dc;
+      border-radius: 6px;
+      background: white;
+      color: #1f2937;
+      cursor: pointer;
+      font-size: 17px;
+      min-height: 48px;
+      padding: 12px 14px;
+      text-align: left;
+    }
+
+    button:hover {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+
+    .primary {
+      margin-top: 20px;
+      width: 100%;
+      text-align: center;
+      font-weight: 700;
+      color: white;
+      border-color: #2563eb;
+      background: #2563eb;
+    }
+
+    .primary:hover {
+      background: #1d4ed8;
+      color: white;
+    }
+
+    .question {
+      font-size: 22px;
+      line-height: 1.5;
+      margin: 16px 0;
+    }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      color: #667085;
+      font-weight: 700;
+    }
+
+    .timer {
+      color: #b42318;
+    }
+
+    .result {
+      white-space: pre-line;
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    .error {
+      margin-top: 10px;
+      color: #b42318;
+      min-height: 22px;
+    }
+
+    .study-box {
+      margin-top: 18px;
+      padding: 16px;
+      border: 1px solid #dbe3ef;
+      border-radius: 8px;
+      background: #f8fafc;
+      line-height: 1.8;
+      white-space: pre-line;
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        align-items: stretch;
+        padding: 0;
+      }
+
+      .panel {
+        min-height: 100vh;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 22px 16px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+
+      .question {
+        font-size: 20px;
+      }
+
+      button {
+        width: 100%;
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="panel" id="app"></section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Python 生成的题库数据。结构是：20 个题组，每组 20 道备选题。
+    const questionGroups = [[{"question": "单词 apple 的意思是？", "options": {"A": "苹果", "B": "书", "C": "水", "D": "食物"}, "answer": "A", "type": "基础单词", "level": "入门"}, {"question": "单词 book 的意思是？", "options": {"A": "苹果", "B": "书", "C": "水", "D": "食物"}, "answer": "B", "type": "基础单词", "level": "入门"}, {"question": "单词 water 的意思是？", "options": {"A": "苹果", "B": "书", "C": "水", "D": "食物"}, "answer": "C", "type": "基础单词", "level": "入门"}, {"question": "单词 food 的意思是？", "options": {"A": "苹果", "B": "书", "C": "水", "D": "食物"}, "answer": "D", "type": "基础单词", "level": "入门"}, {"question": "单词 school 的意思是？", "options": {"A": "学校", "B": "苹果", "C": "书", "D": "水"}, "answer": "A", "type": "基础单词", "level": "入门"}, {"question": "单词 teacher 的意思是？", "options": {"A": "苹果", "B": "老师", "C": "书", "D": "水"}, "answer": "B", "type": "基础单词", "level": "入门"}, {"question": "单词 student 的意思是？", "options": {"A": "苹果", "B": "书", "C": "学生", "D": "水"}, "answer": "C", "type": "基础单词", "level": "入门"}, {"question": "单词 home 的意思是？", "options": {"A": "苹果", "B": "书", "C": "水", "D": "家"}, "answer": "D", "type": "基础单词", "level": "入门"}, {"question": "单词 friend 的意思是？", "options": {"A": "朋友", "B": "苹果", "C": "书", "D": "水"}, "answer": "A", "type": "基础单词", "level": "入门"}, {"question": "单词 family 的意思是？", "options": {"A": "苹果", "B": "家人", "C": "书", "D": "水"}, "answer": "B", "type": "基础单词", "level": "入门"}, {"question": "单词 morning 的意思是？", "options": {"A": "苹果", "B": "书", "C": "早晨", "D": "水"}, "answer": "C", "type": "基础单词", "level": "入门"}, {"question": "单词 night 的意思是？", "options": {"A": "苹果", "B": "书", "C": "水", "D": "夜晚"}, "answer": "D", "type": "基础单词", "level": "入门"}, {"question": "单词 red 的意思是？", "options": {"A": "红色的", "B": "苹果", "C": "书", "D": "水"}, "answer": "A", "type": "基础单词", "level": "入门"}, {"question": "单词 blue 的意思是？", "options": {"A": "苹果", "B": "蓝色的", "C": "书", "D": "水"}, "answer": "B", "type": "基础单词", "level": "入门"}, {"question": "单词 big 的意思是？", "options": {"A": "苹果", "B": "书", "C": "大的", "D": "水"}, "answer": "C", "type": "基础单词", "level": "入门"}, {"question": "单词 small 的意思是？", "options": {"A": "苹果", "B": "书", "C": "水", "D": "小的"}, "answer": "D", "type": "基础单词", "level": "入门"}, {"question": "单词 open 的意思是？", "options": {"A": "打开", "B": "苹果", "C": "书", "D": "水"}, "answer": "A", "type": "基础单词", "level": "入门"}, {"question": "单词 close 的意思是？", "options": {"A": "苹果", "B": "关闭", "C": "书", "D": "水"}, "answer": "B", "type": "基础单词", "level": "入门"}, {"question": "单词 happy 的意思是？", "options": {"A": "苹果", "B": "书", "C": "高兴的", "D": "水"}, "answer": "C", "type": "基础单词", "level": "入门"}, {"question": "单词 sad 的意思是？", "options": {"A": "苹果", "B": "书", "C": "水", "D": "伤心的"}, "answer": "D", "type": "基础单词", "level": "入门"}], [{"question": "单词 run 的意思是？", "options": {"A": "跑", "B": "走路", "C": "阅读", "D": "写"}, "answer": "A", "type": "基础单词", "level": "初级"}, {"question": "单词 walk 的意思是？", "options": {"A": "跑", "B": "走路", "C": "阅读", "D": "写"}, "answer": "B", "type": "基础单词", "level": "初级"}, {"question": "单词 read 的意思是？", "options": {"A": "跑", "B": "走路", "C": "阅读", "D": "写"}, "answer": "C", "type": "基础单词", "level": "初级"}, {"question": "单词 write 的意思是？", "options": {"A": "跑", "B": "走路", "C": "阅读", "D": "写"}, "answer": "D", "type": "基础单词", "level": "初级"}, {"question": "单词 listen 的意思是？", "options": {"A": "听", "B": "跑", "C": "走路", "D": "阅读"}, "answer": "A", "type": "基础单词", "level": "初级"}, {"question": "单词 speak 的意思是？", "options": {"A": "跑", "B": "说话", "C": "走路", "D": "阅读"}, "answer": "B", "type": "基础单词", "level": "初级"}, {"question": "单词 learn 的意思是？", "options": {"A": "跑", "B": "走路", "C": "学习", "D": "阅读"}, "answer": "C", "type": "基础单词", "level": "初级"}, {"question": "单词 help 的意思是？", "options": {"A": "跑", "B": "走路", "C": "阅读", "D": "帮助"}, "answer": "D", "type": "基础单词", "level": "初级"}, {"question": "单词 clean 的意思是？", "options": {"A": "清洁", "B": "跑", "C": "走路", "D": "阅读"}, "answer": "A", "type": "基础单词", "level": "初级"}, {"question": "单词 carry 的意思是？", "options": {"A": "跑", "B": "携带", "C": "走路", "D": "阅读"}, "answer": "B", "type": "基础单词", "level": "初级"}, {"question": "单词 buy 的意思是？", "options": {"A": "跑", "B": "走路", "C": "购买", "D": "阅读"}, "answer": "C", "type": "基础单词", "level": "初级"}, {"question": "单词 sell 的意思是？", "options": {"A": "跑", "B": "走路", "C": "阅读", "D": "出售"}, "answer": "D", "type": "基础单词", "level": "初级"}, {"question": "单词 start 的意思是？", "options": {"A": "开始", "B": "跑", "C": "走路", "D": "阅读"}, "answer": "A", "type": "基础单词", "level": "初级"}, {"question": "单词 finish 的意思是？", "options": {"A": "跑", "B": "完成", "C": "走路", "D": "阅读"}, "answer": "B", "type": "基础单词", "level": "初级"}, {"question": "单词 easy 的意思是？", "options": {"A": "跑", "B": "走路", "C": "容易的", "D": "阅读"}, "answer": "C", "type": "基础单词", "level": "初级"}, {"question": "单词 hard 的意思是？", "options": {"A": "跑", "B": "走路", "C": "阅读", "D": "困难的"}, "answer": "D", "type": "基础单词", "level": "初级"}, {"question": "单词 early 的意思是？", "options": {"A": "早的", "B": "跑", "C": "走路", "D": "阅读"}, "answer": "A", "type": "基础单词", "level": "初级"}, {"question": "单词 late 的意思是？", "options": {"A": "跑", "B": "晚的", "C": "走路", "D": "阅读"}, "answer": "B", "type": "基础单词", "level": "初级"}, {"question": "单词 near 的意思是？", "options": {"A": "跑", "B": "走路", "C": "附近的", "D": "阅读"}, "answer": "C", "type": "基础单词", "level": "初级"}, {"question": "单词 far 的意思是？", "options": {"A": "跑", "B": "走路", "C": "阅读", "D": "远的"}, "answer": "D", "type": "基础单词", "level": "初级"}], [{"question": "单词 borrow 的意思是？", "options": {"A": "借入", "B": "归还", "C": "旅行", "D": "到达"}, "answer": "A", "type": "基础单词", "level": "初中 / A2"}, {"question": "单词 return 的意思是？", "options": {"A": "借入", "B": "归还", "C": "旅行", "D": "到达"}, "answer": "B", "type": "基础单词", "level": "初中 / A2"}, {"question": "单词 travel 的意思是？", "options": {"A": "借入", "B": "归还", "C": "旅行", "D": "到达"}, "answer": "C", "type": "基础单词", "level": "初中 / A2"}, {"question": "单词 arrive 的意思是？", "options": {"A": "借入", "B": "归还", "C": "旅行", "D": "到达"}, "answer": "D", "type": "基础单词", "level": "初中 / A2"}, {"question": "单词 leave 的意思是？", "options": {"A": "离开", "B": "借入", "C": "归还", "D": "旅行"}, "answer": "A", "type": "基础单词", "level": "初中 / A2"}, {"question": "单词 choose 的意思是？", "options": {"A": "借入", "B": "选择", "C": "归还", "D": "旅行"}, "answer": "B", "type": "基础单词", "level": "初中 / A2"}, {"question": "单词 remember 的意思是？", "options": {"A": "借入", "B": "归还", "C": "记得", "D": "旅行"}, "answer": "C", "type": "基础单词", "level": "初中 / A2"}, {"question": "单词 forget 的意思是？", "options": {"A": "借入", "B": "归还", "C": "旅行", "D": "忘记"}, "answer": "D", "type": "基础单词", "level": "初中 / A2"}, {"question": "单词 practice 的意思是？", "options": {"A": "练习", "B": "借入", "C": "归还", "D": "旅行"}, "answer": "A", "type": "基础单词", "level": "初中 / A2"}, {"question": "单词 healthy 的意思是？", "options": {"A": "借入", "B": "健康的", "C": "归还", "D": "旅行"}, "answer": "B", "type": "基础单词", "level": "初中 / A2"}, {"question": "单词 careful 的意思是？", "options": {"A": "借入", "B": "归还", "C": "小心的", "D": "旅行"}, "answer": "C", "type": "基础单词", "level": "初中 / A2"}, {"question": "单词 different 的意思是？", "options": {"A": "借入", "B": "归还", "C": "旅行", "D": "不同的"}, "answer": "D", "type": "基础单词", "level": "初中 / A2"}, {"question": "单词 usually 的意思是？", "options": {"A": "通常", "B": "借入", "C": "归还", "D": "旅行"}, "answer": "A", "type": "基础单词", "level": "初中 / A2"}, {"question": "单词 because 的意思是？", "options": {"A": "借入", "B": "因为", "C": "归还", "D": "旅行"}, "answer": "B", "type": "基础单词", "level": "初中 / A2"}, {"question": "单词 weather 的意思是？", "options": {"A": "借入", "B": "归还", "C": "天气", "D": "旅行"}, "answer": "C", "type": "基础单词", "level": "初中 / A2"}, {"question": "单词 holiday 的意思是？", "options": {"A": "借入", "B": "归还", "C": "旅行", "D": "假期"}, "answer": "D", "type": "基础单词", "level": "初中 / A2"}, {"question": "单词 market 的意思是？", "options": {"A": "市场", "B": "借入", "C": "归还", "D": "旅行"}, "answer": "A", "type": "基础单词", "level": "初中 / A2"}, {"question": "单词 subject 的意思是？", "options": {"A": "借入", "B": "科目", "C": "归还", "D": "旅行"}, "answer": "B", "type": "基础单词", "level": "初中 / A2"}, {"question": "单词 problem 的意思是？", "options": {"A": "借入", "B": "归还", "C": "问题", "D": "旅行"}, "answer": "C", "type": "基础单词", "level": "初中 / A2"}, {"question": "单词 answer 的意思是？", "options": {"A": "借入", "B": "归还", "C": "旅行", "D": "答案"}, "answer": "D", "type": "基础单词", "level": "初中 / A2"}], [{"question": "单词 important 的意思是？", "options": {"A": "重要的", "B": "受欢迎的", "C": "可能的", "D": "必要的"}, "answer": "A", "type": "基础单词", "level": "中级"}, {"question": "单词 popular 的意思是？", "options": {"A": "重要的", "B": "受欢迎的", "C": "可能的", "D": "必要的"}, "answer": "B", "type": "基础单词", "level": "中级"}, {"question": "单词 possible 的意思是？", "options": {"A": "重要的", "B": "受欢迎的", "C": "可能的", "D": "必要的"}, "answer": "C", "type": "基础单词", "level": "中级"}, {"question": "单词 necessary 的意思是？", "options": {"A": "重要的", "B": "受欢迎的", "C": "可能的", "D": "必要的"}, "answer": "D", "type": "基础单词", "level": "中级"}, {"question": "单词 modern 的意思是？", "options": {"A": "现代的", "B": "重要的", "C": "受欢迎的", "D": "可能的"}, "answer": "A", "type": "基础单词", "level": "中级"}, {"question": "单词 simple 的意思是？", "options": {"A": "重要的", "B": "简单的", "C": "受欢迎的", "D": "可能的"}, "answer": "B", "type": "基础单词", "level": "中级"}, {"question": "单词 similar 的意思是？", "options": {"A": "重要的", "B": "受欢迎的", "C": "相似的", "D": "可能的"}, "answer": "C", "type": "基础单词", "level": "中级"}, {"question": "单词 serious 的意思是？", "options": {"A": "重要的", "B": "受欢迎的", "C": "可能的", "D": "严肃的"}, "answer": "D", "type": "基础单词", "level": "中级"}, {"question": "单词 common 的意思是？", "options": {"A": "常见的", "B": "重要的", "C": "受欢迎的", "D": "可能的"}, "answer": "A", "type": "基础单词", "level": "中级"}, {"question": "单词 special 的意思是？", "options": {"A": "重要的", "B": "特别的", "C": "受欢迎的", "D": "可能的"}, "answer": "B", "type": "基础单词", "level": "中级"}, {"question": "单词 improve 的意思是？", "options": {"A": "重要的", "B": "受欢迎的", "C": "改善", "D": "可能的"}, "answer": "C", "type": "基础单词", "level": "中级"}, {"question": "单词 prepare 的意思是？", "options": {"A": "重要的", "B": "受欢迎的", "C": "可能的", "D": "准备"}, "answer": "D", "type": "基础单词", "level": "中级"}, {"question": "单词 explain 的意思是？", "options": {"A": "解释", "B": "重要的", "C": "受欢迎的", "D": "可能的"}, "answer": "A", "type": "基础单词", "level": "中级"}, {"question": "单词 describe 的意思是？", "options": {"A": "重要的", "B": "描述", "C": "受欢迎的", "D": "可能的"}, "answer": "B", "type": "基础单词", "level": "中级"}, {"question": "单词 decide 的意思是？", "options": {"A": "重要的", "B": "受欢迎的", "C": "决定", "D": "可能的"}, "answer": "C", "type": "基础单词", "level": "中级"}, {"question": "单词 continue 的意思是？", "options": {"A": "重要的", "B": "受欢迎的", "C": "可能的", "D": "继续"}, "answer": "D", "type": "基础单词", "level": "中级"}, {"question": "单词 protect 的意思是？", "options": {"A": "保护", "B": "重要的", "C": "受欢迎的", "D": "可能的"}, "answer": "A", "type": "基础单词", "level": "中级"}, {"question": "单词 include 的意思是？", "options": {"A": "重要的", "B": "包括", "C": "受欢迎的", "D": "可能的"}, "answer": "B", "type": "基础单词", "level": "中级"}, {"question": "单词 increase 的意思是？", "options": {"A": "重要的", "B": "受欢迎的", "C": "增加", "D": "可能的"}, "answer": "C", "type": "基础单词", "level": "中级"}, {"question": "单词 reduce 的意思是？", "options": {"A": "重要的", "B": "受欢迎的", "C": "可能的", "D": "减少"}, "answer": "D", "type": "基础单词", "level": "中级"}], [{"question": "单词 efficient 的意思是？", "options": {"A": "高效的", "B": "有价值的", "C": "有创造力的", "D": "灵活的"}, "answer": "A", "type": "进阶单词", "level": "高中 / B1"}, {"question": "单词 valuable 的意思是？", "options": {"A": "高效的", "B": "有价值的", "C": "有创造力的", "D": "灵活的"}, "answer": "B", "type": "进阶单词", "level": "高中 / B1"}, {"question": "单词 creative 的意思是？", "options": {"A": "高效的", "B": "有价值的", "C": "有创造力的", "D": "灵活的"}, "answer": "C", "type": "进阶单词", "level": "高中 / B1"}, {"question": "单词 flexible 的意思是？", "options": {"A": "高效的", "B": "有价值的", "C": "有创造力的", "D": "灵活的"}, "answer": "D", "type": "进阶单词", "level": "高中 / B1"}, {"question": "单词 reliable 的意思是？", "options": {"A": "可靠的", "B": "高效的", "C": "有价值的", "D": "有创造力的"}, "answer": "A", "type": "进阶单词", "level": "高中 / B1"}, {"question": "单词 accurate 的意思是？", "options": {"A": "高效的", "B": "准确的", "C": "有价值的", "D": "有创造力的"}, "answer": "B", "type": "进阶单词", "level": "高中 / B1"}, {"question": "单词 available 的意思是？", "options": {"A": "高效的", "B": "有价值的", "C": "可获得的", "D": "有创造力的"}, "answer": "C", "type": "进阶单词", "level": "高中 / B1"}, {"question": "单词 complex 的意思是？", "options": {"A": "高效的", "B": "有价值的", "C": "有创造力的", "D": "复杂的"}, "answer": "D", "type": "进阶单词", "level": "高中 / B1"}, {"question": "单词 specific 的意思是？", "options": {"A": "具体的", "B": "高效的", "C": "有价值的", "D": "有创造力的"}, "answer": "A", "type": "进阶单词", "level": "高中 / B1"}, {"question": "单词 general 的意思是？", "options": {"A": "高效的", "B": "一般的", "C": "有价值的", "D": "有创造力的"}, "answer": "B", "type": "进阶单词", "level": "高中 / B1"}, {"question": "单词 benefit 的意思是？", "options": {"A": "高效的", "B": "有价值的", "C": "好处", "D": "有创造力的"}, "answer": "C", "type": "进阶单词", "level": "高中 / B1"}, {"question": "单词 method 的意思是？", "options": {"A": "高效的", "B": "有价值的", "C": "有创造力的", "D": "方法"}, "answer": "D", "type": "进阶单词", "level": "高中 / B1"}, {"question": "单词 process 的意思是？", "options": {"A": "过程", "B": "高效的", "C": "有价值的", "D": "有创造力的"}, "answer": "A", "type": "进阶单词", "level": "高中 / B1"}, {"question": "单词 resource 的意思是？", "options": {"A": "高效的", "B": "资源", "C": "有价值的", "D": "有创造力的"}, "answer": "B", "type": "进阶单词", "level": "高中 / B1"}, {"question": "单词 evidence 的意思是？", "options": {"A": "高效的", "B": "有价值的", "C": "证据", "D": "有创造力的"}, "answer": "C", "type": "进阶单词", "level": "高中 / B1"}, {"question": "单词 challenge 的意思是？", "options": {"A": "高效的", "B": "有价值的", "C": "有创造力的", "D": "挑战"}, "answer": "D", "type": "进阶单词", "level": "高中 / B1"}, {"question": "单词 support 的意思是？", "options": {"A": "支持", "B": "高效的", "C": "有价值的", "D": "有创造力的"}, "answer": "A", "type": "进阶单词", "level": "高中 / B1"}, {"question": "单词 require 的意思是？", "options": {"A": "高效的", "B": "需要", "C": "有价值的", "D": "有创造力的"}, "answer": "B", "type": "进阶单词", "level": "高中 / B1"}, {"question": "单词 compare 的意思是？", "options": {"A": "高效的", "B": "有价值的", "C": "比较", "D": "有创造力的"}, "answer": "C", "type": "进阶单词", "level": "高中 / B1"}, {"question": "单词 respond 的意思是？", "options": {"A": "高效的", "B": "有价值的", "C": "有创造力的", "D": "回应"}, "answer": "D", "type": "进阶单词", "level": "高中 / B1"}], [{"question": "单词 consequence 的意思是？", "options": {"A": "后果", "B": "语境", "C": "方法", "D": "因素"}, "answer": "A", "type": "进阶单词", "level": "高中 / B1-B2"}, {"question": "单词 context 的意思是？", "options": {"A": "后果", "B": "语境", "C": "方法", "D": "因素"}, "answer": "B", "type": "进阶单词", "level": "高中 / B1-B2"}, {"question": "单词 approach 的意思是？", "options": {"A": "后果", "B": "语境", "C": "方法", "D": "因素"}, "answer": "C", "type": "进阶单词", "level": "高中 / B1-B2"}, {"question": "单词 factor 的意思是？", "options": {"A": "后果", "B": "语境", "C": "方法", "D": "因素"}, "answer": "D", "type": "进阶单词", "level": "高中 / B1-B2"}, {"question": "单词 impact 的意思是？", "options": {"A": "影响", "B": "后果", "C": "语境", "D": "方法"}, "answer": "A", "type": "进阶单词", "level": "高中 / B1-B2"}, {"question": "单词 strategy 的意思是？", "options": {"A": "后果", "B": "策略", "C": "语境", "D": "方法"}, "answer": "B", "type": "进阶单词", "level": "高中 / B1-B2"}, {"question": "单词 capacity 的意思是？", "options": {"A": "后果", "B": "语境", "C": "能力", "D": "方法"}, "answer": "C", "type": "进阶单词", "level": "高中 / B1-B2"}, {"question": "单词 priority 的意思是？", "options": {"A": "后果", "B": "语境", "C": "方法", "D": "优先事项"}, "answer": "D", "type": "进阶单词", "level": "高中 / B1-B2"}, {"question": "单词 attitude 的意思是？", "options": {"A": "态度", "B": "后果", "C": "语境", "D": "方法"}, "answer": "A", "type": "进阶单词", "level": "高中 / B1-B2"}, {"question": "单词 feature 的意思是？", "options": {"A": "后果", "B": "特征", "C": "语境", "D": "方法"}, "answer": "B", "type": "进阶单词", "level": "高中 / B1-B2"}, {"question": "单词 maintain 的意思是？", "options": {"A": "后果", "B": "语境", "C": "维持", "D": "方法"}, "answer": "C", "type": "进阶单词", "level": "高中 / B1-B2"}, {"question": "单词 adapt 的意思是？", "options": {"A": "后果", "B": "语境", "C": "方法", "D": "适应"}, "answer": "D", "type": "进阶单词", "level": "高中 / B1-B2"}, {"question": "单词 evaluate 的意思是？", "options": {"A": "评估", "B": "后果", "C": "语境", "D": "方法"}, "answer": "A", "type": "进阶单词", "level": "高中 / B1-B2"}, {"question": "单词 interpret 的意思是？", "options": {"A": "后果", "B": "解释", "C": "语境", "D": "方法"}, "answer": "B", "type": "进阶单词", "level": "高中 / B1-B2"}, {"question": "单词 participate 的意思是？", "options": {"A": "后果", "B": "语境", "C": "参与", "D": "方法"}, "answer": "C", "type": "进阶单词", "level": "高中 / B1-B2"}, {"question": "单词 contribute 的意思是？", "options": {"A": "后果", "B": "语境", "C": "方法", "D": "贡献"}, "answer": "D", "type": "进阶单词", "level": "高中 / B1-B2"}, {"question": "单词 generate 的意思是？", "options": {"A": "产生", "B": "后果", "C": "语境", "D": "方法"}, "answer": "A", "type": "进阶单词", "level": "高中 / B1-B2"}, {"question": "单词 identify 的意思是？", "options": {"A": "后果", "B": "识别", "C": "语境", "D": "方法"}, "answer": "B", "type": "进阶单词", "level": "高中 / B1-B2"}, {"question": "单词 establish 的意思是？", "options": {"A": "后果", "B": "语境", "C": "建立", "D": "方法"}, "answer": "C", "type": "进阶单词", "level": "高中 / B1-B2"}, {"question": "单词 indicate 的意思是？", "options": {"A": "后果", "B": "语境", "C": "方法", "D": "表明"}, "answer": "D", "type": "进阶单词", "level": "高中 / B1-B2"}], [{"question": "单词 ambiguous 的意思是？", "options": {"A": "模糊不清的", "B": "大量的", "C": "一致的", "D": "可持续的"}, "answer": "A", "type": "进阶单词", "level": "大学 / B2"}, {"question": "单词 substantial 的意思是？", "options": {"A": "模糊不清的", "B": "大量的", "C": "一致的", "D": "可持续的"}, "answer": "B", "type": "进阶单词", "level": "大学 / B2"}, {"question": "单词 consistent 的意思是？", "options": {"A": "模糊不清的", "B": "大量的", "C": "一致的", "D": "可持续的"}, "answer": "C", "type": "进阶单词", "level": "大学 / B2"}, {"question": "单词 sustainable 的意思是？", "options": {"A": "模糊不清的", "B": "大量的", "C": "一致的", "D": "可持续的"}, "answer": "D", "type": "进阶单词", "level": "大学 / B2"}, {"question": "单词 abstract 的意思是？", "options": {"A": "抽象的", "B": "模糊不清的", "C": "大量的", "D": "一致的"}, "answer": "A", "type": "进阶单词", "level": "大学 / B2"}, {"question": "单词 relevant 的意思是？", "options": {"A": "模糊不清的", "B": "相关的", "C": "大量的", "D": "一致的"}, "answer": "B", "type": "进阶单词", "level": "大学 / B2"}, {"question": "单词 considerable 的意思是？", "options": {"A": "模糊不清的", "B": "大量的", "C": "相当大的", "D": "一致的"}, "answer": "C", "type": "进阶单词", "level": "大学 / B2"}, {"question": "单词 inevitable 的意思是？", "options": {"A": "模糊不清的", "B": "大量的", "C": "一致的", "D": "不可避免的"}, "answer": "D", "type": "进阶单词", "level": "大学 / B2"}, {"question": "单词 fundamental 的意思是？", "options": {"A": "根本的", "B": "模糊不清的", "C": "大量的", "D": "一致的"}, "answer": "A", "type": "进阶单词", "level": "大学 / B2"}, {"question": "单词 temporary 的意思是？", "options": {"A": "模糊不清的", "B": "暂时的", "C": "大量的", "D": "一致的"}, "answer": "B", "type": "进阶单词", "level": "大学 / B2"}, {"question": "单词 perspective 的意思是？", "options": {"A": "模糊不清的", "B": "大量的", "C": "视角", "D": "一致的"}, "answer": "C", "type": "进阶单词", "level": "大学 / B2"}, {"question": "单词 assumption 的意思是？", "options": {"A": "模糊不清的", "B": "大量的", "C": "一致的", "D": "假设"}, "answer": "D", "type": "进阶单词", "level": "大学 / B2"}, {"question": "单词 framework 的意思是？", "options": {"A": "框架", "B": "模糊不清的", "C": "大量的", "D": "一致的"}, "answer": "A", "type": "进阶单词", "level": "大学 / B2"}, {"question": "单词 implication 的意思是？", "options": {"A": "模糊不清的", "B": "影响，含义", "C": "大量的", "D": "一致的"}, "answer": "B", "type": "进阶单词", "level": "大学 / B2"}, {"question": "单词 innovation 的意思是？", "options": {"A": "模糊不清的", "B": "大量的", "C": "创新", "D": "一致的"}, "answer": "C", "type": "进阶单词", "level": "大学 / B2"}, {"question": "单词 criterion 的意思是？", "options": {"A": "模糊不清的", "B": "大量的", "C": "一致的", "D": "标准"}, "answer": "D", "type": "进阶单词", "level": "大学 / B2"}, {"question": "单词 phenomenon 的意思是？", "options": {"A": "现象", "B": "模糊不清的", "C": "大量的", "D": "一致的"}, "answer": "A", "type": "进阶单词", "level": "大学 / B2"}, {"question": "单词 component 的意思是？", "options": {"A": "模糊不清的", "B": "组成部分", "C": "大量的", "D": "一致的"}, "answer": "B", "type": "进阶单词", "level": "大学 / B2"}, {"question": "单词 dimension 的意思是？", "options": {"A": "模糊不清的", "B": "大量的", "C": "方面", "D": "一致的"}, "answer": "C", "type": "进阶单词", "level": "大学 / B2"}, {"question": "单词 transition 的意思是？", "options": {"A": "模糊不清的", "B": "大量的", "C": "一致的", "D": "转变"}, "answer": "D", "type": "进阶单词", "level": "大学 / B2"}], [{"question": "单词 prevalent 的意思是？", "options": {"A": "普遍的", "B": "观念", "C": "获得，源自", "D": "对比"}, "answer": "A", "type": "高阶单词", "level": "B2-C1"}, {"question": "单词 notion 的意思是？", "options": {"A": "普遍的", "B": "观念", "C": "获得，源自", "D": "对比"}, "answer": "B", "type": "高阶单词", "level": "B2-C1"}, {"question": "单词 derive 的意思是？", "options": {"A": "普遍的", "B": "观念", "C": "获得，源自", "D": "对比"}, "answer": "C", "type": "高阶单词", "level": "B2-C1"}, {"question": "单词 contrast 的意思是？", "options": {"A": "普遍的", "B": "观念", "C": "获得，源自", "D": "对比"}, "answer": "D", "type": "高阶单词", "level": "B2-C1"}, {"question": "单词 compound 的意思是？", "options": {"A": "加重，使复杂化", "B": "普遍的", "C": "观念", "D": "获得，源自"}, "answer": "A", "type": "高阶单词", "level": "B2-C1"}, {"question": "单词 inhibit 的意思是？", "options": {"A": "普遍的", "B": "抑制", "C": "观念", "D": "获得，源自"}, "answer": "B", "type": "高阶单词", "level": "B2-C1"}, {"question": "单词 resolve 的意思是？", "options": {"A": "普遍的", "B": "观念", "C": "解决", "D": "获得，源自"}, "answer": "C", "type": "高阶单词", "level": "B2-C1"}, {"question": "单词 allocate 的意思是？", "options": {"A": "普遍的", "B": "观念", "C": "获得，源自", "D": "分配"}, "answer": "D", "type": "高阶单词", "level": "B2-C1"}, {"question": "单词 justify 的意思是？", "options": {"A": "证明……合理", "B": "普遍的", "C": "观念", "D": "获得，源自"}, "answer": "A", "type": "高阶单词", "level": "B2-C1"}, {"question": "单词 infer 的意思是？", "options": {"A": "普遍的", "B": "推断", "C": "观念", "D": "获得，源自"}, "answer": "B", "type": "高阶单词", "level": "B2-C1"}, {"question": "单词 mediate 的意思是？", "options": {"A": "普遍的", "B": "观念", "C": "调解，影响", "D": "获得，源自"}, "answer": "C", "type": "高阶单词", "level": "B2-C1"}, {"question": "单词 retain 的意思是？", "options": {"A": "普遍的", "B": "观念", "C": "获得，源自", "D": "保留"}, "answer": "D", "type": "高阶单词", "level": "B2-C1"}, {"question": "单词 substitute 的意思是？", "options": {"A": "替代品", "B": "普遍的", "C": "观念", "D": "获得，源自"}, "answer": "A", "type": "高阶单词", "level": "B2-C1"}, {"question": "单词 valid 的意思是？", "options": {"A": "普遍的", "B": "有效的", "C": "观念", "D": "获得，源自"}, "answer": "B", "type": "高阶单词", "level": "B2-C1"}, {"question": "单词 bias 的意思是？", "options": {"A": "普遍的", "B": "观念", "C": "偏见", "D": "获得，源自"}, "answer": "C", "type": "高阶单词", "level": "B2-C1"}, {"question": "单词 scope 的意思是？", "options": {"A": "普遍的", "B": "观念", "C": "获得，源自", "D": "范围"}, "answer": "D", "type": "高阶单词", "level": "B2-C1"}, {"question": "单词 adaptation 的意思是？", "options": {"A": "适应", "B": "普遍的", "C": "观念", "D": "获得，源自"}, "answer": "A", "type": "高阶单词", "level": "B2-C1"}, {"question": "单词 constraint 的意思是？", "options": {"A": "普遍的", "B": "限制", "C": "观念", "D": "获得，源自"}, "answer": "B", "type": "高阶单词", "level": "B2-C1"}, {"question": "单词 domain 的意思是？", "options": {"A": "普遍的", "B": "观念", "C": "领域", "D": "获得，源自"}, "answer": "C", "type": "高阶单词", "level": "B2-C1"}, {"question": "单词 exposure 的意思是？", "options": {"A": "普遍的", "B": "观念", "C": "获得，源自", "D": "接触，暴露"}, "answer": "D", "type": "高阶单词", "level": "B2-C1"}], [{"question": "单词 mitigate 的意思是？", "options": {"A": "减轻", "B": "证实", "C": "阐明", "D": "仔细审查"}, "answer": "A", "type": "高阶单词", "level": "雅思 7.5-8.5"}, {"question": "单词 corroborate 的意思是？", "options": {"A": "减轻", "B": "证实", "C": "阐明", "D": "仔细审查"}, "answer": "B", "type": "高阶单词", "level": "雅思 7.5-8.5"}, {"question": "单词 delineate 的意思是？", "options": {"A": "减轻", "B": "证实", "C": "阐明", "D": "仔细审查"}, "answer": "C", "type": "高阶单词", "level": "雅思 7.5-8.5"}, {"question": "单词 scrutinize 的意思是？", "options": {"A": "减轻", "B": "证实", "C": "阐明", "D": "仔细审查"}, "answer": "D", "type": "高阶单词", "level": "雅思 7.5-8.5"}, {"question": "单词 exacerbate 的意思是？", "options": {"A": "加剧", "B": "减轻", "C": "证实", "D": "阐明"}, "answer": "A", "type": "高阶单词", "level": "雅思 7.5-8.5"}, {"question": "单词 plausible 的意思是？", "options": {"A": "减轻", "B": "似乎合理的", "C": "证实", "D": "阐明"}, "answer": "B", "type": "高阶单词", "level": "雅思 7.5-8.5"}, {"question": "单词 coherent 的意思是？", "options": {"A": "减轻", "B": "证实", "C": "连贯的", "D": "阐明"}, "answer": "C", "type": "高阶单词", "level": "雅思 7.5-8.5"}, {"question": "单词 implicit 的意思是？", "options": {"A": "减轻", "B": "证实", "C": "阐明", "D": "隐含的"}, "answer": "D", "type": "高阶单词", "level": "雅思 7.5-8.5"}, {"question": "单词 empirical 的意思是？", "options": {"A": "实证的", "B": "减轻", "C": "证实", "D": "阐明"}, "answer": "A", "type": "高阶单词", "level": "雅思 7.5-8.5"}, {"question": "单词 contingent 的意思是？", "options": {"A": "减轻", "B": "取决于……的", "C": "证实", "D": "阐明"}, "answer": "B", "type": "高阶单词", "level": "雅思 7.5-8.5"}, {"question": "单词 ideological 的意思是？", "options": {"A": "减轻", "B": "证实", "C": "意识形态的", "D": "阐明"}, "answer": "C", "type": "高阶单词", "level": "雅思 7.5-8.5"}, {"question": "单词 robust 的意思是？", "options": {"A": "减轻", "B": "证实", "C": "阐明", "D": "稳健的"}, "answer": "D", "type": "高阶单词", "level": "雅思 7.5-8.5"}, {"question": "单词 synthesis 的意思是？", "options": {"A": "综合", "B": "减轻", "C": "证实", "D": "阐明"}, "answer": "A", "type": "高阶单词", "level": "雅思 7.5-8.5"}, {"question": "单词 disparity 的意思是？", "options": {"A": "减轻", "B": "差异", "C": "证实", "D": "阐明"}, "answer": "B", "type": "高阶单词", "level": "雅思 7.5-8.5"}, {"question": "单词 paradigm 的意思是？", "options": {"A": "减轻", "B": "证实", "C": "范式", "D": "阐明"}, "answer": "C", "type": "高阶单词", "level": "雅思 7.5-8.5"}, {"question": "单词 equivocal 的意思是？", "options": {"A": "减轻", "B": "证实", "C": "阐明", "D": "模棱两可的"}, "answer": "D", "type": "高阶单词", "level": "雅思 7.5-8.5"}, {"question": "单词 salient 的意思是？", "options": {"A": "突出的", "B": "减轻", "C": "证实", "D": "阐明"}, "answer": "A", "type": "高阶单词", "level": "雅思 7.5-8.5"}, {"question": "单词 pervasive 的意思是？", "options": {"A": "减轻", "B": "普遍存在的", "C": "证实", "D": "阐明"}, "answer": "B", "type": "高阶单词", "level": "雅思 7.5-8.5"}, {"question": "单词 rigorous 的意思是？", "options": {"A": "减轻", "B": "证实", "C": "严密的", "D": "阐明"}, "answer": "C", "type": "高阶单词", "level": "雅思 7.5-8.5"}, {"question": "单词 contentious 的意思是？", "options": {"A": "减轻", "B": "证实", "C": "阐明", "D": "有争议的"}, "answer": "D", "type": "高阶单词", "level": "雅思 7.5-8.5"}], [{"question": "单词 elliptical 的意思是？", "options": {"A": "省略含蓄的", "B": "犀利的", "C": "简洁的", "D": "可疑的"}, "answer": "A", "type": "高阶单词", "level": "雅思 9 挑战"}, {"question": "单词 incisive 的意思是？", "options": {"A": "省略含蓄的", "B": "犀利的", "C": "简洁的", "D": "可疑的"}, "answer": "B", "type": "高阶单词", "level": "雅思 9 挑战"}, {"question": "单词 terse 的意思是？", "options": {"A": "省略含蓄的", "B": "犀利的", "C": "简洁的", "D": "可疑的"}, "answer": "C", "type": "高阶单词", "level": "雅思 9 挑战"}, {"question": "单词 dubious 的意思是？", "options": {"A": "省略含蓄的", "B": "犀利的", "C": "简洁的", "D": "可疑的"}, "answer": "D", "type": "高阶单词", "level": "雅思 9 挑战"}, {"question": "单词 dichotomy 的意思是？", "options": {"A": "二分法", "B": "省略含蓄的", "C": "犀利的", "D": "简洁的"}, "answer": "A", "type": "高阶单词", "level": "雅思 9 挑战"}, {"question": "单词 indispensable 的意思是？", "options": {"A": "省略含蓄的", "B": "不可或缺的", "C": "犀利的", "D": "简洁的"}, "answer": "B", "type": "高阶单词", "level": "雅思 9 挑战"}, {"question": "单词 counterintuitive 的意思是？", "options": {"A": "省略含蓄的", "B": "犀利的", "C": "违反直觉的", "D": "简洁的"}, "answer": "C", "type": "高阶单词", "level": "雅思 9 挑战"}, {"question": "单词 opaque 的意思是？", "options": {"A": "省略含蓄的", "B": "犀利的", "C": "简洁的", "D": "难懂的"}, "answer": "D", "type": "高阶单词", "level": "雅思 9 挑战"}, {"question": "单词 latent 的意思是？", "options": {"A": "潜在的", "B": "省略含蓄的", "C": "犀利的", "D": "简洁的"}, "answer": "A", "type": "高阶单词", "level": "雅思 9 挑战"}, {"question": "单词 ambivalent 的意思是？", "options": {"A": "省略含蓄的", "B": "矛盾的", "C": "犀利的", "D": "简洁的"}, "answer": "B", "type": "高阶单词", "level": "雅思 9 挑战"}, {"question": "单词 replete 的意思是？", "options": {"A": "省略含蓄的", "B": "犀利的", "C": "充满的", "D": "简洁的"}, "answer": "C", "type": "高阶单词", "level": "雅思 9 挑战"}, {"question": "单词 profound 的意思是？", "options": {"A": "省略含蓄的", "B": "犀利的", "C": "简洁的", "D": "深刻的"}, "answer": "D", "type": "高阶单词", "level": "雅思 9 挑战"}, {"question": "单词 conflate 的意思是？", "options": {"A": "混为一谈", "B": "省略含蓄的", "C": "犀利的", "D": "简洁的"}, "answer": "A", "type": "高阶单词", "level": "雅思 9 挑战"}, {"question": "单词 presuppose 的意思是？", "options": {"A": "省略含蓄的", "B": "预设", "C": "犀利的", "D": "简洁的"}, "answer": "B", "type": "高阶单词", "level": "雅思 9 挑战"}, {"question": "单词 pejorative 的意思是？", "options": {"A": "省略含蓄的", "B": "犀利的", "C": "贬义的", "D": "简洁的"}, "answer": "C", "type": "高阶单词", "level": "雅思 9 挑战"}, {"question": "单词 expedient 的意思是？", "options": {"A": "省略含蓄的", "B": "犀利的", "C": "简洁的", "D": "权宜的"}, "answer": "D", "type": "高阶单词", "level": "雅思 9 挑战"}, {"question": "单词 tenuous 的意思是？", "options": {"A": "站不住脚的", "B": "省略含蓄的", "C": "犀利的", "D": "简洁的"}, "answer": "A", "type": "高阶单词", "level": "雅思 9 挑战"}, {"question": "单词 intractable 的意思是？", "options": {"A": "省略含蓄的", "B": "棘手的", "C": "犀利的", "D": "简洁的"}, "answer": "B", "type": "高阶单词", "level": "雅思 9 挑战"}, {"question": "单词 idiosyncratic 的意思是？", "options": {"A": "省略含蓄的", "B": "犀利的", "C": "独特的", "D": "简洁的"}, "answer": "C", "type": "高阶单词", "level": "雅思 9 挑战"}, {"question": "单词 ostensibly 的意思是？", "options": {"A": "省略含蓄的", "B": "犀利的", "C": "简洁的", "D": "表面上"}, "answer": "D", "type": "高阶单词", "level": "雅思 9 挑战"}], [{"question": "句子：I have a cold, so I will stay at home. 这里 cold 的意思是？", "options": {"A": "感冒", "B": "帮助", "C": "地点，发生地", "D": "负责人"}, "answer": "A", "type": "基础语境词义", "level": "A2-B1"}, {"question": "句子：Can you give me a hand with this box? 这里 hand 的意思是？", "options": {"A": "感冒", "B": "帮助", "C": "地点，发生地", "D": "负责人"}, "answer": "B", "type": "基础语境词义", "level": "A2-B1"}, {"question": "句子：The story takes place in London. 这里 place 的意思是？", "options": {"A": "感冒", "B": "帮助", "C": "地点，发生地", "D": "负责人"}, "answer": "C", "type": "基础语境词义", "level": "A2-B1"}, {"question": "句子：She is the head of the school. 这里 head 的意思是？", "options": {"A": "感冒", "B": "帮助", "C": "地点，发生地", "D": "负责人"}, "answer": "D", "type": "基础语境词义", "level": "A2-B1"}, {"question": "句子：The train was late again. 这里 late 的意思是？", "options": {"A": "迟到的，晚点的", "B": "感冒", "C": "帮助", "D": "地点，发生地"}, "answer": "A", "type": "基础语境词义", "level": "A2-B1"}, {"question": "句子：Please keep your room clean. 这里 keep 的意思是？", "options": {"A": "感冒", "B": "保持", "C": "帮助", "D": "地点，发生地"}, "answer": "B", "type": "基础语境词义", "level": "A2-B1"}, {"question": "句子：He found the math problem hard. 这里 hard 的意思是？", "options": {"A": "感冒", "B": "帮助", "C": "困难的", "D": "地点，发生地"}, "answer": "C", "type": "基础语境词义", "level": "A2-B1"}, {"question": "句子：The children made a lot of noise. 这里 made 的意思是？", "options": {"A": "感冒", "B": "帮助", "C": "地点，发生地", "D": "制造"}, "answer": "D", "type": "基础语境词义", "level": "A2-B1"}, {"question": "句子：We took a short break after lunch. 这里 break 的意思是？", "options": {"A": "休息", "B": "感冒", "C": "帮助", "D": "地点，发生地"}, "answer": "A", "type": "基础语境词义", "level": "A2-B1"}, {"question": "句子：This coat is light but warm. 这里 light 的意思是？", "options": {"A": "感冒", "B": "轻的", "C": "帮助", "D": "地点，发生地"}, "answer": "B", "type": "基础语境词义", "level": "A2-B1"}, {"question": "句子：The answer is right. 这里 right 的意思是？", "options": {"A": "感冒", "B": "帮助", "C": "正确的", "D": "地点，发生地"}, "answer": "C", "type": "基础语境词义", "level": "A2-B1"}, {"question": "句子：She left her keys on the table. 这里 left 的意思是？", "options": {"A": "感冒", "B": "帮助", "C": "地点，发生地", "D": "留下"}, "answer": "D", "type": "基础语境词义", "level": "A2-B1"}, {"question": "句子：The class is over at five. 这里 over 的意思是？", "options": {"A": "结束", "B": "感冒", "C": "帮助", "D": "地点，发生地"}, "answer": "A", "type": "基础语境词义", "level": "A2-B1"}, {"question": "句子：He drew a line on the paper. 这里 line 的意思是？", "options": {"A": "感冒", "B": "线", "C": "帮助", "D": "地点，发生地"}, "answer": "B", "type": "基础语境词义", "level": "A2-B1"}, {"question": "句子：The shop is open on Sundays. 这里 open 的意思是？", "options": {"A": "感冒", "B": "帮助", "C": "营业的", "D": "地点，发生地"}, "answer": "C", "type": "基础语境词义", "level": "A2-B1"}, {"question": "句子：I can hardly hear you. 这里 hardly 的意思是？", "options": {"A": "感冒", "B": "帮助", "C": "地点，发生地", "D": "几乎不"}, "answer": "D", "type": "基础语境词义", "level": "A2-B1"}, {"question": "句子：They moved to a new flat. 这里 flat 的意思是？", "options": {"A": "公寓", "B": "感冒", "C": "帮助", "D": "地点，发生地"}, "answer": "A", "type": "基础语境词义", "level": "A2-B1"}, {"question": "句子：The game ended in a draw. 这里 draw 的意思是？", "options": {"A": "感冒", "B": "平局", "C": "帮助", "D": "地点，发生地"}, "answer": "B", "type": "基础语境词义", "level": "A2-B1"}, {"question": "句子：She has a kind heart. 这里 kind 的意思是？", "options": {"A": "感冒", "B": "帮助", "C": "善良的", "D": "地点，发生地"}, "answer": "C", "type": "基础语境词义", "level": "A2-B1"}, {"question": "句子：The film was a big hit. 这里 hit 的意思是？", "options": {"A": "感冒", "B": "帮助", "C": "地点，发生地", "D": "成功的事物"}, "answer": "D", "type": "基础语境词义", "level": "A2-B1"}], [{"question": "句子：The new rule may affect many families. 这里 affect 的意思是？", "options": {"A": "影响", "B": "预订", "C": "经营", "D": "明亮的"}, "answer": "A", "type": "基础语境词义", "level": "雅思 5 左右"}, {"question": "句子：Please book a table for tonight. 这里 book 的意思是？", "options": {"A": "影响", "B": "预订", "C": "经营", "D": "明亮的"}, "answer": "B", "type": "基础语境词义", "level": "雅思 5 左右"}, {"question": "句子：She runs a small shop near school. 这里 runs 的意思是？", "options": {"A": "影响", "B": "预订", "C": "经营", "D": "明亮的"}, "answer": "C", "type": "基础语境词义", "level": "雅思 5 左右"}, {"question": "句子：The light is very bright in this room. 这里 bright 的意思是？", "options": {"A": "影响", "B": "预订", "C": "经营", "D": "明亮的"}, "answer": "D", "type": "基础语境词义", "level": "雅思 5 左右"}, {"question": "句子：He missed the bus this morning. 这里 missed 的意思是？", "options": {"A": "错过", "B": "影响", "C": "预订", "D": "经营"}, "answer": "A", "type": "基础语境词义", "level": "雅思 5 左右"}, {"question": "句子：This box is too heavy to carry. 这里 carry 的意思是？", "options": {"A": "影响", "B": "搬，拿", "C": "预订", "D": "经营"}, "answer": "B", "type": "基础语境词义", "level": "雅思 5 左右"}, {"question": "句子：The teacher marked the test carefully. 这里 marked 的意思是？", "options": {"A": "影响", "B": "预订", "C": "批改", "D": "经营"}, "answer": "C", "type": "基础语境词义", "level": "雅思 5 左右"}, {"question": "句子：Can you turn down the music? 这里 turn down 的意思是？", "options": {"A": "影响", "B": "预订", "C": "经营", "D": "调低"}, "answer": "D", "type": "基础语境词义", "level": "雅思 5 左右"}, {"question": "句子：The baby is sound asleep. 这里 sound 的意思是？", "options": {"A": "熟睡的", "B": "影响", "C": "预订", "D": "经营"}, "answer": "A", "type": "基础语境词义", "level": "雅思 5 左右"}, {"question": "句子：We need to save water at home. 这里 save 的意思是？", "options": {"A": "影响", "B": "节约", "C": "预订", "D": "经营"}, "answer": "B", "type": "基础语境词义", "level": "雅思 5 左右"}, {"question": "句子：She picked a blue dress. 这里 picked 的意思是？", "options": {"A": "影响", "B": "预订", "C": "选择", "D": "经营"}, "answer": "C", "type": "基础语境词义", "level": "雅思 5 左右"}, {"question": "句子：The train leaves at six. 这里 leaves 的意思是？", "options": {"A": "影响", "B": "预订", "C": "经营", "D": "出发"}, "answer": "D", "type": "基础语境词义", "level": "雅思 5 左右"}, {"question": "句子：He broke the glass by accident. 这里 broke 的意思是？", "options": {"A": "打碎", "B": "影响", "C": "预订", "D": "经营"}, "answer": "A", "type": "基础语境词义", "level": "雅思 5 左右"}, {"question": "句子：The room faces the park. 这里 faces 的意思是？", "options": {"A": "影响", "B": "面向", "C": "预订", "D": "经营"}, "answer": "B", "type": "基础语境词义", "level": "雅思 5 左右"}, {"question": "句子：I will check your answer later. 这里 check 的意思是？", "options": {"A": "影响", "B": "预订", "C": "检查", "D": "经营"}, "answer": "C", "type": "基础语境词义", "level": "雅思 5 左右"}, {"question": "句子：This phone costs too much. 这里 costs 的意思是？", "options": {"A": "影响", "B": "预订", "C": "经营", "D": "花费"}, "answer": "D", "type": "基础语境词义", "level": "雅思 5 左右"}, {"question": "句子：The soup tastes salty. 这里 tastes 的意思是？", "options": {"A": "尝起来", "B": "影响", "C": "预订", "D": "经营"}, "answer": "A", "type": "基础语境词义", "level": "雅思 5 左右"}, {"question": "句子：They held a party yesterday. 这里 held 的意思是？", "options": {"A": "影响", "B": "举办", "C": "预订", "D": "经营"}, "answer": "B", "type": "基础语境词义", "level": "雅思 5 左右"}, {"question": "句子：She raised her hand. 这里 raised 的意思是？", "options": {"A": "影响", "B": "预订", "C": "举起", "D": "经营"}, "answer": "C", "type": "基础语境词义", "level": "雅思 5 左右"}, {"question": "句子：The road is clear now. 这里 clear 的意思是？", "options": {"A": "影响", "B": "预订", "C": "经营", "D": "畅通的"}, "answer": "D", "type": "基础语境词义", "level": "雅思 5 左右"}], [{"question": "句子：The company decided to address the problem immediately. 这里 address 的意思是？", "options": {"A": "处理，解决", "B": "涉及", "C": "指出", "D": "实际情况"}, "answer": "A", "type": "语境词义", "level": "雅思 6 左右"}, {"question": "句子：The article covers several environmental issues. 这里 covers 的意思是？", "options": {"A": "处理，解决", "B": "涉及", "C": "指出", "D": "实际情况"}, "answer": "B", "type": "语境词义", "level": "雅思 6 左右"}, {"question": "句子：The teacher pointed out a common mistake. 这里 pointed out 的意思是？", "options": {"A": "处理，解决", "B": "涉及", "C": "指出", "D": "实际情况"}, "answer": "C", "type": "语境词义", "level": "雅思 6 左右"}, {"question": "句子：The plan worked well in practice. 这里 practice 的意思是？", "options": {"A": "处理，解决", "B": "涉及", "C": "指出", "D": "实际情况"}, "answer": "D", "type": "语境词义", "level": "雅思 6 左右"}, {"question": "句子：The bank raised interest rates again. 这里 interest 的意思是？", "options": {"A": "利息", "B": "处理，解决", "C": "涉及", "D": "指出"}, "answer": "A", "type": "语境词义", "level": "雅思 6 左右"}, {"question": "句子：The medicine has a strong effect. 这里 effect 的意思是？", "options": {"A": "处理，解决", "B": "效果", "C": "涉及", "D": "指出"}, "answer": "B", "type": "语境词义", "level": "雅思 6 左右"}, {"question": "句子：They reached an agreement after talks. 这里 reached 的意思是？", "options": {"A": "处理，解决", "B": "涉及", "C": "达成", "D": "指出"}, "answer": "C", "type": "语境词义", "level": "雅思 6 左右"}, {"question": "句子：The course is designed for beginners. 这里 designed 的意思是？", "options": {"A": "处理，解决", "B": "涉及", "C": "指出", "D": "设计"}, "answer": "D", "type": "语境词义", "level": "雅思 6 左右"}, {"question": "句子：The research focused on young learners. 这里 focused on 的意思是？", "options": {"A": "关注", "B": "处理，解决", "C": "涉及", "D": "指出"}, "answer": "A", "type": "语境词义", "level": "雅思 6 左右"}, {"question": "句子：The speaker made a strong point. 这里 point 的意思是？", "options": {"A": "处理，解决", "B": "观点", "C": "涉及", "D": "指出"}, "answer": "B", "type": "语境词义", "level": "雅思 6 左右"}, {"question": "句子：The meeting will take place online. 这里 take place 的意思是？", "options": {"A": "处理，解决", "B": "涉及", "C": "举行", "D": "指出"}, "answer": "C", "type": "语境词义", "level": "雅思 6 左右"}, {"question": "句子：The city is home to many artists. 这里 home to 的意思是？", "options": {"A": "处理，解决", "B": "涉及", "C": "指出", "D": "所在地"}, "answer": "D", "type": "语境词义", "level": "雅思 6 左右"}, {"question": "句子：This issue remains important. 这里 remains 的意思是？", "options": {"A": "仍然是", "B": "处理，解决", "C": "涉及", "D": "指出"}, "answer": "A", "type": "语境词义", "level": "雅思 6 左右"}, {"question": "句子：The rule applies to all students. 这里 applies 的意思是？", "options": {"A": "处理，解决", "B": "适用于", "C": "涉及", "D": "指出"}, "answer": "B", "type": "语境词义", "level": "雅思 6 左右"}, {"question": "句子：The story is based on real events. 这里 based on 的意思是？", "options": {"A": "处理，解决", "B": "涉及", "C": "基于", "D": "指出"}, "answer": "C", "type": "语境词义", "level": "雅思 6 左右"}, {"question": "句子：The data shows a clear pattern. 这里 pattern 的意思是？", "options": {"A": "处理，解决", "B": "涉及", "C": "指出", "D": "模式"}, "answer": "D", "type": "语境词义", "level": "雅思 6 左右"}, {"question": "句子：The team carried out a survey. 这里 carried out 的意思是？", "options": {"A": "实施", "B": "处理，解决", "C": "涉及", "D": "指出"}, "answer": "A", "type": "语境词义", "level": "雅思 6 左右"}, {"question": "句子：She set up a new project. 这里 set up 的意思是？", "options": {"A": "处理，解决", "B": "建立", "C": "涉及", "D": "指出"}, "answer": "B", "type": "语境词义", "level": "雅思 6 左右"}, {"question": "句子：The result depends on many factors. 这里 depends on 的意思是？", "options": {"A": "处理，解决", "B": "涉及", "C": "取决于", "D": "指出"}, "answer": "C", "type": "语境词义", "level": "雅思 6 左右"}, {"question": "句子：They called for better safety rules. 这里 called for 的意思是？", "options": {"A": "处理，解决", "B": "涉及", "C": "指出", "D": "要求"}, "answer": "D", "type": "语境词义", "level": "雅思 6 左右"}], [{"question": "句子：The evidence is compelling, but further research is needed. 这里 compelling 的意思是？", "options": {"A": "有说服力的", "B": "影响，含义", "C": "假设", "D": "解释"}, "answer": "A", "type": "语境词义", "level": "雅思 6.5 左右"}, {"question": "句子：The policy has broad implications for schools. 这里 implications 的意思是？", "options": {"A": "有说服力的", "B": "影响，含义", "C": "假设", "D": "解释"}, "answer": "B", "type": "语境词义", "level": "雅思 6.5 左右"}, {"question": "句子：The author challenges a common assumption. 这里 assumption 的意思是？", "options": {"A": "有说服力的", "B": "影响，含义", "C": "假设", "D": "解释"}, "answer": "C", "type": "语境词义", "level": "雅思 6.5 左右"}, {"question": "句子：The data supports this interpretation. 这里 interpretation 的意思是？", "options": {"A": "有说服力的", "B": "影响，含义", "C": "假设", "D": "解释"}, "answer": "D", "type": "语境词义", "level": "雅思 6.5 左右"}, {"question": "句子：The program aims to promote equality. 这里 promote 的意思是？", "options": {"A": "促进", "B": "有说服力的", "C": "影响，含义", "D": "假设"}, "answer": "A", "type": "语境词义", "level": "雅思 6.5 左右"}, {"question": "句子：The results are consistent with earlier studies. 这里 consistent 的意思是？", "options": {"A": "有说服力的", "B": "一致的", "C": "影响，含义", "D": "假设"}, "answer": "B", "type": "语境词义", "level": "雅思 6.5 左右"}, {"question": "句子：The city adopted a new transport strategy. 这里 adopted 的意思是？", "options": {"A": "有说服力的", "B": "影响，含义", "C": "采用", "D": "假设"}, "answer": "C", "type": "语境词义", "level": "雅思 6.5 左右"}, {"question": "句子：The report highlights several risks. 这里 highlights 的意思是？", "options": {"A": "有说服力的", "B": "影响，含义", "C": "假设", "D": "强调"}, "answer": "D", "type": "语境词义", "level": "雅思 6.5 左右"}, {"question": "句子：The method is not entirely reliable. 这里 reliable 的意思是？", "options": {"A": "可靠的", "B": "有说服力的", "C": "影响，含义", "D": "假设"}, "answer": "A", "type": "语境词义", "level": "雅思 6.5 左右"}, {"question": "句子：The issue requires careful consideration. 这里 consideration 的意思是？", "options": {"A": "有说服力的", "B": "考虑", "C": "影响，含义", "D": "假设"}, "answer": "B", "type": "语境词义", "level": "雅思 6.5 左右"}, {"question": "句子：The change reflects wider social trends. 这里 reflects 的意思是？", "options": {"A": "有说服力的", "B": "影响，含义", "C": "反映", "D": "假设"}, "answer": "C", "type": "语境词义", "level": "雅思 6.5 左右"}, {"question": "句子：The study examined consumer behaviour. 这里 examined 的意思是？", "options": {"A": "有说服力的", "B": "影响，含义", "C": "假设", "D": "研究"}, "answer": "D", "type": "语境词义", "level": "雅思 6.5 左右"}, {"question": "句子：The proposal received mixed reactions. 这里 mixed 的意思是？", "options": {"A": "褒贬不一的", "B": "有说服力的", "C": "影响，含义", "D": "假设"}, "answer": "A", "type": "语境词义", "level": "雅思 6.5 左右"}, {"question": "句子：The company expanded its operations abroad. 这里 operations 的意思是？", "options": {"A": "有说服力的", "B": "业务", "C": "影响，含义", "D": "假设"}, "answer": "B", "type": "语境词义", "level": "雅思 6.5 左右"}, {"question": "句子：The solution is practical but costly. 这里 practical 的意思是？", "options": {"A": "有说服力的", "B": "影响，含义", "C": "实际可行的", "D": "假设"}, "answer": "C", "type": "语境词义", "level": "雅思 6.5 左右"}, {"question": "句子：The argument lacks sufficient evidence. 这里 sufficient 的意思是？", "options": {"A": "有说服力的", "B": "影响，含义", "C": "假设", "D": "足够的"}, "answer": "D", "type": "语境词义", "level": "雅思 6.5 左右"}, {"question": "句子：The findings reveal a major difference. 这里 reveal 的意思是？", "options": {"A": "揭示", "B": "有说服力的", "C": "影响，含义", "D": "假设"}, "answer": "A", "type": "语境词义", "level": "雅思 6.5 左右"}, {"question": "句子：The design allows for future changes. 这里 allows for 的意思是？", "options": {"A": "有说服力的", "B": "考虑到，允许", "C": "影响，含义", "D": "假设"}, "answer": "B", "type": "语境词义", "level": "雅思 6.5 左右"}, {"question": "句子：The policy seeks to reduce inequality. 这里 seeks 的意思是？", "options": {"A": "有说服力的", "B": "影响，含义", "C": "试图", "D": "假设"}, "answer": "C", "type": "语境词义", "level": "雅思 6.5 左右"}, {"question": "句子：The problem is linked to poor planning. 这里 linked to 的意思是？", "options": {"A": "有说服力的", "B": "影响，含义", "C": "假设", "D": "与……有关"}, "answer": "D", "type": "语境词义", "level": "雅思 6.5 左右"}], [{"question": "句子：The report offers a nuanced account of migration. 这里 nuanced 的意思是？", "options": {"A": "有细微差别的", "B": "谨慎的", "C": "表明", "D": "强化"}, "answer": "A", "type": "语境词义", "level": "雅思 7 左右"}, {"question": "句子：The writer adopts a cautious tone. 这里 cautious 的意思是？", "options": {"A": "有细微差别的", "B": "谨慎的", "C": "表明", "D": "强化"}, "answer": "B", "type": "语境词义", "level": "雅思 7 左右"}, {"question": "句子：The evidence points to a complex relationship. 这里 points to 的意思是？", "options": {"A": "有细微差别的", "B": "谨慎的", "C": "表明", "D": "强化"}, "answer": "C", "type": "语境词义", "level": "雅思 7 左右"}, {"question": "句子：The policy may reinforce existing inequalities. 这里 reinforce 的意思是？", "options": {"A": "有细微差别的", "B": "谨慎的", "C": "表明", "D": "强化"}, "answer": "D", "type": "语境词义", "level": "雅思 7 左右"}, {"question": "句子：The argument rests on limited data. 这里 rests on 的意思是？", "options": {"A": "基于", "B": "有细微差别的", "C": "谨慎的", "D": "表明"}, "answer": "A", "type": "语境词义", "level": "雅思 7 左右"}, {"question": "句子：The benefits are unevenly distributed. 这里 distributed 的意思是？", "options": {"A": "有细微差别的", "B": "分配", "C": "谨慎的", "D": "表明"}, "answer": "B", "type": "语境词义", "level": "雅思 7 左右"}, {"question": "句子：The findings challenge conventional wisdom. 这里 conventional 的意思是？", "options": {"A": "有细微差别的", "B": "谨慎的", "C": "传统的", "D": "表明"}, "answer": "C", "type": "语境词义", "level": "雅思 7 左右"}, {"question": "句子：The approach is feasible in urban areas. 这里 feasible 的意思是？", "options": {"A": "有细微差别的", "B": "谨慎的", "C": "表明", "D": "可行的"}, "answer": "D", "type": "语境词义", "level": "雅思 7 左右"}, {"question": "句子：The trend is particularly pronounced among teenagers. 这里 pronounced 的意思是？", "options": {"A": "明显的", "B": "有细微差别的", "C": "谨慎的", "D": "表明"}, "answer": "A", "type": "语境词义", "level": "雅思 7 左右"}, {"question": "句子：The system is vulnerable to external shocks. 这里 vulnerable 的意思是？", "options": {"A": "有细微差别的", "B": "脆弱的", "C": "谨慎的", "D": "表明"}, "answer": "B", "type": "语境词义", "level": "雅思 7 左右"}, {"question": "句子：The distinction is often overlooked. 这里 overlooked 的意思是？", "options": {"A": "有细微差别的", "B": "谨慎的", "C": "忽视", "D": "表明"}, "answer": "C", "type": "语境词义", "level": "雅思 7 左右"}, {"question": "句子：The essay draws on historical examples. 这里 draws on 的意思是？", "options": {"A": "有细微差别的", "B": "谨慎的", "C": "表明", "D": "利用"}, "answer": "D", "type": "语境词义", "level": "雅思 7 左右"}, {"question": "句子：The results vary across regions. 这里 vary 的意思是？", "options": {"A": "变化", "B": "有细微差别的", "C": "谨慎的", "D": "表明"}, "answer": "A", "type": "语境词义", "level": "雅思 7 左右"}, {"question": "句子：The claim is difficult to verify. 这里 verify 的意思是？", "options": {"A": "有细微差别的", "B": "证实", "C": "谨慎的", "D": "表明"}, "answer": "B", "type": "语境词义", "level": "雅思 7 左右"}, {"question": "句子：The reform triggered public debate. 这里 triggered 的意思是？", "options": {"A": "有细微差别的", "B": "谨慎的", "C": "引发", "D": "表明"}, "answer": "C", "type": "语境词义", "level": "雅思 7 左右"}, {"question": "句子：The plan places emphasis on prevention. 这里 emphasis 的意思是？", "options": {"A": "有细微差别的", "B": "谨慎的", "C": "表明", "D": "重点"}, "answer": "D", "type": "语境词义", "level": "雅思 7 左右"}, {"question": "句子：The theory accounts for these differences. 这里 accounts for 的意思是？", "options": {"A": "解释", "B": "有细微差别的", "C": "谨慎的", "D": "表明"}, "answer": "A", "type": "语境词义", "level": "雅思 7 左右"}, {"question": "句子：The evidence remains inconclusive. 这里 inconclusive 的意思是？", "options": {"A": "有细微差别的", "B": "无定论的", "C": "谨慎的", "D": "表明"}, "answer": "B", "type": "语境词义", "level": "雅思 7 左右"}, {"question": "句子：The author questions the underlying logic. 这里 underlying 的意思是？", "options": {"A": "有细微差别的", "B": "谨慎的", "C": "潜在的", "D": "表明"}, "answer": "C", "type": "语境词义", "level": "雅思 7 左右"}, {"question": "句子：The policy generated unintended outcomes. 这里 unintended 的意思是？", "options": {"A": "有细微差别的", "B": "谨慎的", "C": "表明", "D": "非预期的"}, "answer": "D", "type": "语境词义", "level": "雅思 7 左右"}], [{"question": "句子：The committee reached a tentative conclusion. 这里 tentative 的意思是？", "options": {"A": "暂定的", "B": "零碎的", "C": "可行的", "D": "逐步地"}, "answer": "A", "type": "语境词义", "level": "雅思 7.5 左右"}, {"question": "句子：The evidence is fragmentary but useful. 这里 fragmentary 的意思是？", "options": {"A": "暂定的", "B": "零碎的", "C": "可行的", "D": "逐步地"}, "answer": "B", "type": "语境词义", "level": "雅思 7.5 左右"}, {"question": "句子：The proposal is viable only under strict conditions. 这里 viable 的意思是？", "options": {"A": "暂定的", "B": "零碎的", "C": "可行的", "D": "逐步地"}, "answer": "C", "type": "语境词义", "level": "雅思 7.5 左右"}, {"question": "句子：The reforms were implemented incrementally. 这里 incrementally 的意思是？", "options": {"A": "暂定的", "B": "零碎的", "C": "可行的", "D": "逐步地"}, "answer": "D", "type": "语境词义", "level": "雅思 7.5 左右"}, {"question": "句子：The author's position is somewhat qualified. 这里 qualified 的意思是？", "options": {"A": "有保留的", "B": "暂定的", "C": "零碎的", "D": "可行的"}, "answer": "A", "type": "语境词义", "level": "雅思 7.5 左右"}, {"question": "句子：The explanation is plausible but incomplete. 这里 plausible 的意思是？", "options": {"A": "暂定的", "B": "似乎合理的", "C": "零碎的", "D": "可行的"}, "answer": "B", "type": "语境词义", "level": "雅思 7.5 左右"}, {"question": "句子：The results should be interpreted cautiously. 这里 cautiously 的意思是？", "options": {"A": "暂定的", "B": "零碎的", "C": "谨慎地", "D": "可行的"}, "answer": "C", "type": "语境词义", "level": "雅思 7.5 左右"}, {"question": "句子：The policy has marginal benefits. 这里 marginal 的意思是？", "options": {"A": "暂定的", "B": "零碎的", "C": "可行的", "D": "微小的"}, "answer": "D", "type": "语境词义", "level": "雅思 7.5 左右"}, {"question": "句子：The debate hinges on definitions. 这里 hinges on 的意思是？", "options": {"A": "取决于", "B": "暂定的", "C": "零碎的", "D": "可行的"}, "answer": "A", "type": "语境词义", "level": "雅思 7.5 左右"}, {"question": "句子：The data reveals a subtle shift. 这里 subtle 的意思是？", "options": {"A": "暂定的", "B": "细微的", "C": "零碎的", "D": "可行的"}, "answer": "B", "type": "语境词义", "level": "雅思 7.5 左右"}, {"question": "句子：The argument is undermined by weak evidence. 这里 undermined 的意思是？", "options": {"A": "暂定的", "B": "零碎的", "C": "削弱", "D": "可行的"}, "answer": "C", "type": "语境词义", "level": "雅思 7.5 左右"}, {"question": "句子：The trend appears to be transient. 这里 transient 的意思是？", "options": {"A": "暂定的", "B": "零碎的", "C": "可行的", "D": "短暂的"}, "answer": "D", "type": "语境词义", "level": "雅思 7.5 左右"}, {"question": "句子：The framework is applicable across contexts. 这里 applicable 的意思是？", "options": {"A": "适用的", "B": "暂定的", "C": "零碎的", "D": "可行的"}, "answer": "A", "type": "语境词义", "level": "雅思 7.5 左右"}, {"question": "句子：The conclusion is provisional. 这里 provisional 的意思是？", "options": {"A": "暂定的", "B": "临时的", "C": "零碎的", "D": "可行的"}, "answer": "B", "type": "语境词义", "level": "雅思 7.5 左右"}, {"question": "句子：The response was disproportionate. 这里 disproportionate 的意思是？", "options": {"A": "暂定的", "B": "零碎的", "C": "不成比例的", "D": "可行的"}, "answer": "C", "type": "语境词义", "level": "雅思 7.5 左右"}, {"question": "句子：The study controls for age and income. 这里 controls for 的意思是？", "options": {"A": "暂定的", "B": "零碎的", "C": "可行的", "D": "控制变量"}, "answer": "D", "type": "语境词义", "level": "雅思 7.5 左右"}, {"question": "句子：The theory is open to revision. 这里 revision 的意思是？", "options": {"A": "修正", "B": "暂定的", "C": "零碎的", "D": "可行的"}, "answer": "A", "type": "语境词义", "level": "雅思 7.5 左右"}, {"question": "句子：The issue is embedded in local culture. 这里 embedded 的意思是？", "options": {"A": "暂定的", "B": "深植于", "C": "零碎的", "D": "可行的"}, "answer": "B", "type": "语境词义", "level": "雅思 7.5 左右"}, {"question": "句子：The solution requires sustained effort. 这里 sustained 的意思是？", "options": {"A": "暂定的", "B": "零碎的", "C": "持续的", "D": "可行的"}, "answer": "C", "type": "语境词义", "level": "雅思 7.5 左右"}, {"question": "句子：The interpretation is defensible. 这里 defensible 的意思是？", "options": {"A": "暂定的", "B": "零碎的", "C": "可行的", "D": "站得住脚的"}, "answer": "D", "type": "语境词义", "level": "雅思 7.5 左右"}], [{"question": "句子：Her criticism was trenchant but not unfair. 这里 trenchant 的意思是？", "options": {"A": "尖锐有力的", "B": "普遍存在的", "C": "突出的", "D": "加剧"}, "answer": "A", "type": "语境词义", "level": "雅思 8 左右"}, {"question": "句子：The article exposes a pervasive problem. 这里 pervasive 的意思是？", "options": {"A": "尖锐有力的", "B": "普遍存在的", "C": "突出的", "D": "加剧"}, "answer": "B", "type": "语境词义", "level": "雅思 8 左右"}, {"question": "句子：The author makes a salient observation. 这里 salient 的意思是？", "options": {"A": "尖锐有力的", "B": "普遍存在的", "C": "突出的", "D": "加剧"}, "answer": "C", "type": "语境词义", "level": "雅思 8 左右"}, {"question": "句子：The policy may exacerbate social tensions. 这里 exacerbate 的意思是？", "options": {"A": "尖锐有力的", "B": "普遍存在的", "C": "突出的", "D": "加剧"}, "answer": "D", "type": "语境词义", "level": "雅思 8 左右"}, {"question": "句子：The report scrutinizes the official data. 这里 scrutinizes 的意思是？", "options": {"A": "仔细审查", "B": "尖锐有力的", "C": "普遍存在的", "D": "突出的"}, "answer": "A", "type": "语境词义", "level": "雅思 8 左右"}, {"question": "句子：The evidence corroborates the witness's account. 这里 corroborates 的意思是？", "options": {"A": "尖锐有力的", "B": "证实", "C": "普遍存在的", "D": "突出的"}, "answer": "B", "type": "语境词义", "level": "雅思 8 左右"}, {"question": "句子：The distinction is not merely semantic. 这里 semantic 的意思是？", "options": {"A": "尖锐有力的", "B": "普遍存在的", "C": "语义上的", "D": "突出的"}, "answer": "C", "type": "语境词义", "level": "雅思 8 左右"}, {"question": "句子：The analysis is grounded in empirical evidence. 这里 empirical 的意思是？", "options": {"A": "尖锐有力的", "B": "普遍存在的", "C": "突出的", "D": "实证的"}, "answer": "D", "type": "语境词义", "level": "雅思 8 左右"}, {"question": "句子：The reforms produced a paradoxical outcome. 这里 paradoxical 的意思是？", "options": {"A": "自相矛盾的", "B": "尖锐有力的", "C": "普遍存在的", "D": "突出的"}, "answer": "A", "type": "语境词义", "level": "雅思 8 左右"}, {"question": "句子：The explanation is conceptually coherent. 这里 coherent 的意思是？", "options": {"A": "尖锐有力的", "B": "连贯的", "C": "普遍存在的", "D": "突出的"}, "answer": "B", "type": "语境词义", "level": "雅思 8 左右"}, {"question": "句子：The policy was met with skepticism. 这里 skepticism 的意思是？", "options": {"A": "尖锐有力的", "B": "普遍存在的", "C": "怀疑", "D": "突出的"}, "answer": "C", "type": "语境词义", "level": "雅思 8 左右"}, {"question": "句子：The measure aims to mitigate risk. 这里 mitigate 的意思是？", "options": {"A": "尖锐有力的", "B": "普遍存在的", "C": "突出的", "D": "减轻"}, "answer": "D", "type": "语境词义", "level": "雅思 8 左右"}, {"question": "句子：The argument contains an implicit assumption. 这里 implicit 的意思是？", "options": {"A": "隐含的", "B": "尖锐有力的", "C": "普遍存在的", "D": "突出的"}, "answer": "A", "type": "语境词义", "level": "雅思 8 左右"}, {"question": "句子：The consequences are difficult to quantify. 这里 quantify 的意思是？", "options": {"A": "尖锐有力的", "B": "量化", "C": "普遍存在的", "D": "突出的"}, "answer": "B", "type": "语境词义", "level": "雅思 8 左右"}, {"question": "句子：The debate reveals ideological divisions. 这里 ideological 的意思是？", "options": {"A": "尖锐有力的", "B": "普遍存在的", "C": "意识形态的", "D": "突出的"}, "answer": "C", "type": "语境词义", "level": "雅思 8 左右"}, {"question": "句子：The conclusion follows from the premises. 这里 premises 的意思是？", "options": {"A": "尖锐有力的", "B": "普遍存在的", "C": "突出的", "D": "前提"}, "answer": "D", "type": "语境词义", "level": "雅思 8 左右"}, {"question": "句子：The model simplifies a messy reality. 这里 messy 的意思是？", "options": {"A": "复杂混乱的", "B": "尖锐有力的", "C": "普遍存在的", "D": "突出的"}, "answer": "A", "type": "语境词义", "level": "雅思 8 左右"}, {"question": "句子：The benefits are contingent on funding. 这里 contingent on 的意思是？", "options": {"A": "尖锐有力的", "B": "取决于", "C": "普遍存在的", "D": "突出的"}, "answer": "B", "type": "语境词义", "level": "雅思 8 左右"}, {"question": "句子：The essay critiques consumer culture. 这里 critiques 的意思是？", "options": {"A": "尖锐有力的", "B": "普遍存在的", "C": "批判", "D": "突出的"}, "answer": "C", "type": "语境词义", "level": "雅思 8 左右"}, {"question": "句子：The claim warrants closer examination. 这里 warrants 的意思是？", "options": {"A": "尖锐有力的", "B": "普遍存在的", "C": "突出的", "D": "值得"}, "answer": "D", "type": "语境词义", "level": "雅思 8 左右"}], [{"question": "句子：The speaker gave a cogent defence of the proposal. 这里 cogent 的意思是？", "options": {"A": "有说服力的", "B": "勾勒，阐明", "C": "混为一谈", "D": "范式"}, "answer": "A", "type": "高阶语境词义", "level": "雅思 8.5 左右"}, {"question": "句子：The paper delineates three competing theories. 这里 delineates 的意思是？", "options": {"A": "有说服力的", "B": "勾勒，阐明", "C": "混为一谈", "D": "范式"}, "answer": "B", "type": "高阶语境词义", "level": "雅思 8.5 左右"}, {"question": "句子：The author conflates correlation with causation. 这里 conflates 的意思是？", "options": {"A": "有说服力的", "B": "勾勒，阐明", "C": "混为一谈", "D": "范式"}, "answer": "C", "type": "高阶语境词义", "level": "雅思 8.5 左右"}, {"question": "句子：The findings challenge the dominant paradigm. 这里 paradigm 的意思是？", "options": {"A": "有说服力的", "B": "勾勒，阐明", "C": "混为一谈", "D": "范式"}, "answer": "D", "type": "高阶语境词义", "level": "雅思 8.5 左右"}, {"question": "句子：The policy generated considerable controversy. 这里 controversy 的意思是？", "options": {"A": "争议", "B": "有说服力的", "C": "勾勒，阐明", "D": "混为一谈"}, "answer": "A", "type": "高阶语境词义", "level": "雅思 8.5 左右"}, {"question": "句子：The argument is logically rigorous. 这里 rigorous 的意思是？", "options": {"A": "有说服力的", "B": "严密的", "C": "勾勒，阐明", "D": "混为一谈"}, "answer": "B", "type": "高阶语境词义", "level": "雅思 8.5 左右"}, {"question": "句子：The evidence is equivocal. 这里 equivocal 的意思是？", "options": {"A": "有说服力的", "B": "勾勒，阐明", "C": "模棱两可的", "D": "混为一谈"}, "answer": "C", "type": "高阶语境词义", "level": "雅思 8.5 左右"}, {"question": "句子：The essay synthesizes several perspectives. 这里 synthesizes 的意思是？", "options": {"A": "有说服力的", "B": "勾勒，阐明", "C": "混为一谈", "D": "综合"}, "answer": "D", "type": "高阶语境词义", "level": "雅思 8.5 左右"}, {"question": "句子：The analysis reveals structural disparities. 这里 disparities 的意思是？", "options": {"A": "差异", "B": "有说服力的", "C": "勾勒，阐明", "D": "混为一谈"}, "answer": "A", "type": "高阶语境词义", "level": "雅思 8.5 左右"}, {"question": "句子：The author draws a nuanced inference. 这里 inference 的意思是？", "options": {"A": "有说服力的", "B": "推断", "C": "勾勒，阐明", "D": "混为一谈"}, "answer": "B", "type": "高阶语境词义", "level": "雅思 8.5 左右"}, {"question": "句子：The reform was politically expedient. 这里 expedient 的意思是？", "options": {"A": "有说服力的", "B": "勾勒，阐明", "C": "权宜的", "D": "混为一谈"}, "answer": "C", "type": "高阶语境词义", "level": "雅思 8.5 左右"}, {"question": "句子：The narrative is deliberately understated. 这里 understated 的意思是？", "options": {"A": "有说服力的", "B": "勾勒，阐明", "C": "混为一谈", "D": "克制的"}, "answer": "D", "type": "高阶语境词义", "level": "雅思 8.5 左右"}, {"question": "句子：The approach is analytically robust. 这里 robust 的意思是？", "options": {"A": "稳健的", "B": "有说服力的", "C": "勾勒，阐明", "D": "混为一谈"}, "answer": "A", "type": "高阶语境词义", "level": "雅思 8.5 左右"}, {"question": "句子：The term is used pejoratively. 这里 pejoratively 的意思是？", "options": {"A": "有说服力的", "B": "贬义地", "C": "勾勒，阐明", "D": "混为一谈"}, "answer": "B", "type": "高阶语境词义", "level": "雅思 8.5 左右"}, {"question": "句子：The conclusion is not self-evident. 这里 self-evident 的意思是？", "options": {"A": "有说服力的", "B": "勾勒，阐明", "C": "不证自明的", "D": "混为一谈"}, "answer": "C", "type": "高阶语境词义", "level": "雅思 8.5 左右"}, {"question": "句子：The reasoning is internally consistent. 这里 internally 的意思是？", "options": {"A": "有说服力的", "B": "勾勒，阐明", "C": "混为一谈", "D": "内部地"}, "answer": "D", "type": "高阶语境词义", "level": "雅思 8.5 左右"}, {"question": "句子：The evidence invites a different reading. 这里 reading 的意思是？", "options": {"A": "解读", "B": "有说服力的", "C": "勾勒，阐明", "D": "混为一谈"}, "answer": "A", "type": "高阶语境词义", "level": "雅思 8.5 左右"}, {"question": "句子：The argument presupposes shared values. 这里 presupposes 的意思是？", "options": {"A": "有说服力的", "B": "预设", "C": "勾勒，阐明", "D": "混为一谈"}, "answer": "B", "type": "高阶语境词义", "level": "雅思 8.5 左右"}, {"question": "句子：The response was measured and precise. 这里 measured 的意思是？", "options": {"A": "有说服力的", "B": "勾勒，阐明", "C": "克制的", "D": "混为一谈"}, "answer": "C", "type": "高阶语境词义", "level": "雅思 8.5 左右"}, {"question": "句子：The essay foregrounds ethical concerns. 这里 foregrounds 的意思是？", "options": {"A": "有说服力的", "B": "勾勒，阐明", "C": "混为一谈", "D": "突出"}, "answer": "D", "type": "高阶语境词义", "level": "雅思 8.5 左右"}], [{"question": "句子：The argument is tenuous when examined closely. 这里 tenuous 的意思是？", "options": {"A": "站不住脚的", "B": "表面上", "C": "难以成立的", "D": "复杂精妙"}, "answer": "A", "type": "高阶语境词义", "level": "雅思 8.75 左右"}, {"question": "句子：The policy has ostensibly noble aims. 这里 ostensibly 的意思是？", "options": {"A": "站不住脚的", "B": "表面上", "C": "难以成立的", "D": "复杂精妙"}, "answer": "B", "type": "高阶语境词义", "level": "雅思 8.75 左右"}, {"question": "句子：The evidence renders the claim untenable. 这里 untenable 的意思是？", "options": {"A": "站不住脚的", "B": "表面上", "C": "难以成立的", "D": "复杂精妙"}, "answer": "C", "type": "高阶语境词义", "level": "雅思 8.75 左右"}, {"question": "句子：The essay is marked by analytical sophistication. 这里 sophistication 的意思是？", "options": {"A": "站不住脚的", "B": "表面上", "C": "难以成立的", "D": "复杂精妙"}, "answer": "D", "type": "高阶语境词义", "level": "雅思 8.75 左右"}, {"question": "句子：The author offers a qualified endorsement. 这里 endorsement 的意思是？", "options": {"A": "支持", "B": "站不住脚的", "C": "表面上", "D": "难以成立的"}, "answer": "A", "type": "高阶语境词义", "level": "雅思 8.75 左右"}, {"question": "句子：The distinction is subtle but consequential. 这里 consequential 的意思是？", "options": {"A": "站不住脚的", "B": "重要的", "C": "表面上", "D": "难以成立的"}, "answer": "B", "type": "高阶语境词义", "level": "雅思 8.75 左右"}, {"question": "句子：The theory has considerable explanatory power. 这里 explanatory 的意思是？", "options": {"A": "站不住脚的", "B": "表面上", "C": "解释性的", "D": "难以成立的"}, "answer": "C", "type": "高阶语境词义", "level": "雅思 8.75 左右"}, {"question": "句子：The response was proportionate to the risk. 这里 proportionate 的意思是？", "options": {"A": "站不住脚的", "B": "表面上", "C": "难以成立的", "D": "相称的"}, "answer": "D", "type": "高阶语境词义", "level": "雅思 8.75 左右"}, {"question": "句子：The passage contains an oblique reference to history. 这里 oblique 的意思是？", "options": {"A": "间接的", "B": "站不住脚的", "C": "表面上", "D": "难以成立的"}, "answer": "A", "type": "高阶语境词义", "level": "雅思 8.75 左右"}, {"question": "句子：The writer resists a deterministic account. 这里 deterministic 的意思是？", "options": {"A": "站不住脚的", "B": "决定论的", "C": "表面上", "D": "难以成立的"}, "answer": "B", "type": "高阶语境词义", "level": "雅思 8.75 左右"}, {"question": "句子：The claim is predicated on fragile assumptions. 这里 predicated on 的意思是？", "options": {"A": "站不住脚的", "B": "表面上", "C": "基于", "D": "难以成立的"}, "answer": "C", "type": "高阶语境词义", "level": "雅思 8.75 左右"}, {"question": "句子：The analysis exposes methodological limitations. 这里 methodological 的意思是？", "options": {"A": "站不住脚的", "B": "表面上", "C": "难以成立的", "D": "方法上的"}, "answer": "D", "type": "高阶语境词义", "level": "雅思 8.75 左右"}, {"question": "句子：The conclusion is intellectually defensible. 这里 intellectually 的意思是？", "options": {"A": "在理智上", "B": "站不住脚的", "C": "表面上", "D": "难以成立的"}, "answer": "A", "type": "高阶语境词义", "level": "雅思 8.75 左右"}, {"question": "句子：The critique avoids polemical language. 这里 polemical 的意思是？", "options": {"A": "站不住脚的", "B": "论战性的", "C": "表面上", "D": "难以成立的"}, "answer": "B", "type": "高阶语境词义", "level": "雅思 8.75 左右"}, {"question": "句子：The evidence gives the argument traction. 这里 traction 的意思是？", "options": {"A": "站不住脚的", "B": "表面上", "C": "影响力，推进力", "D": "难以成立的"}, "answer": "C", "type": "高阶语境词义", "level": "雅思 8.75 左右"}, {"question": "句子：The interpretation is deliberately open-ended. 这里 open-ended 的意思是？", "options": {"A": "站不住脚的", "B": "表面上", "C": "难以成立的", "D": "开放式的"}, "answer": "D", "type": "高阶语境词义", "level": "雅思 8.75 左右"}, {"question": "句子：The author deploys irony sparingly. 这里 sparingly 的意思是？", "options": {"A": "少量地", "B": "站不住脚的", "C": "表面上", "D": "难以成立的"}, "answer": "A", "type": "高阶语境词义", "level": "雅思 8.75 左右"}, {"question": "句子：The premise is intuitively appealing. 这里 premise 的意思是？", "options": {"A": "站不住脚的", "B": "前提", "C": "表面上", "D": "难以成立的"}, "answer": "B", "type": "高阶语境词义", "level": "雅思 8.75 左右"}, {"question": "句子：The account is rich but not exhaustive. 这里 exhaustive 的意思是？", "options": {"A": "站不住脚的", "B": "表面上", "C": "详尽的", "D": "难以成立的"}, "answer": "C", "type": "高阶语境词义", "level": "雅思 8.75 左右"}, {"question": "句子：The essay negotiates several competing claims. 这里 negotiates 的意思是？", "options": {"A": "站不住脚的", "B": "表面上", "C": "难以成立的", "D": "处理，协调"}, "answer": "D", "type": "高阶语境词义", "level": "雅思 8.75 左右"}], [{"question": "句子：The author's argument is cogent, albeit somewhat elliptical. 这里 elliptical 的意思是？", "options": {"A": "省略含蓄的", "B": "犀利的", "C": "简洁的", "D": "可疑的"}, "answer": "A", "type": "高阶语境词义", "level": "雅思 9 挑战"}, {"question": "句子：The critique is incisive yet restrained. 这里 incisive 的意思是？", "options": {"A": "省略含蓄的", "B": "犀利的", "C": "简洁的", "D": "可疑的"}, "answer": "B", "type": "高阶语境词义", "level": "雅思 9 挑战"}, {"question": "句子：The prose is terse but suggestive. 这里 terse 的意思是？", "options": {"A": "省略含蓄的", "B": "犀利的", "C": "简洁的", "D": "可疑的"}, "answer": "C", "type": "高阶语境词义", "level": "雅思 9 挑战"}, {"question": "句子：The claim rests on a dubious inference. 这里 dubious 的意思是？", "options": {"A": "省略含蓄的", "B": "犀利的", "C": "简洁的", "D": "可疑的"}, "answer": "D", "type": "高阶语境词义", "level": "雅思 9 挑战"}, {"question": "句子：The argument is undermined by a false dichotomy. 这里 dichotomy 的意思是？", "options": {"A": "二分法", "B": "省略含蓄的", "C": "犀利的", "D": "简洁的"}, "answer": "A", "type": "高阶语境词义", "level": "雅思 9 挑战"}, {"question": "句子：The author interrogates the notion of progress. 这里 interrogates 的意思是？", "options": {"A": "省略含蓄的", "B": "质疑，审视", "C": "犀利的", "D": "简洁的"}, "answer": "B", "type": "高阶语境词义", "level": "雅思 9 挑战"}, {"question": "句子：The distinction is analytically indispensable. 这里 indispensable 的意思是？", "options": {"A": "省略含蓄的", "B": "犀利的", "C": "不可或缺的", "D": "简洁的"}, "answer": "C", "type": "高阶语境词义", "level": "雅思 9 挑战"}, {"question": "句子：The evidence is marshalled with considerable subtlety. 这里 marshalled 的意思是？", "options": {"A": "省略含蓄的", "B": "犀利的", "C": "简洁的", "D": "有条理地组织"}, "answer": "D", "type": "高阶语境词义", "level": "雅思 9 挑战"}, {"question": "句子：The conclusion seems counterintuitive. 这里 counterintuitive 的意思是？", "options": {"A": "违反直觉的", "B": "省略含蓄的", "C": "犀利的", "D": "简洁的"}, "answer": "A", "type": "高阶语境词义", "level": "雅思 9 挑战"}, {"question": "句子：The text alludes to earlier philosophical debates. 这里 alludes 的意思是？", "options": {"A": "省略含蓄的", "B": "暗指", "C": "犀利的", "D": "简洁的"}, "answer": "B", "type": "高阶语境词义", "level": "雅思 9 挑战"}, {"question": "句子：The policy's rationale is opaque. 这里 opaque 的意思是？", "options": {"A": "省略含蓄的", "B": "犀利的", "C": "不透明的，难懂的", "D": "简洁的"}, "answer": "C", "type": "高阶语境词义", "level": "雅思 9 挑战"}, {"question": "句子：The essay offers a terse synthesis. 这里 synthesis 的意思是？", "options": {"A": "省略含蓄的", "B": "犀利的", "C": "简洁的", "D": "综合"}, "answer": "D", "type": "高阶语境词义", "level": "雅思 9 挑战"}, {"question": "句子：The argument exposes a latent contradiction. 这里 latent 的意思是？", "options": {"A": "潜在的", "B": "省略含蓄的", "C": "犀利的", "D": "简洁的"}, "answer": "A", "type": "高阶语境词义", "level": "雅思 9 挑战"}, {"question": "句子：The author's stance is deliberately ambivalent. 这里 ambivalent 的意思是？", "options": {"A": "省略含蓄的", "B": "矛盾的", "C": "犀利的", "D": "简洁的"}, "answer": "B", "type": "高阶语境词义", "level": "雅思 9 挑战"}, {"question": "句子：The interpretation is theoretically contentious. 这里 contentious 的意思是？", "options": {"A": "省略含蓄的", "B": "犀利的", "C": "有争议的", "D": "简洁的"}, "answer": "C", "type": "高阶语境词义", "level": "雅思 9 挑战"}, {"question": "句子：The passage is replete with irony. 这里 replete 的意思是？", "options": {"A": "省略含蓄的", "B": "犀利的", "C": "简洁的", "D": "充满的"}, "answer": "D", "type": "高阶语境词义", "level": "雅思 9 挑战"}, {"question": "句子：The analysis resists simplistic conclusions. 这里 resists 的意思是？", "options": {"A": "抵制，避免", "B": "省略含蓄的", "C": "犀利的", "D": "简洁的"}, "answer": "A", "type": "高阶语境词义", "level": "雅思 9 挑战"}, {"question": "句子：The implication is profound but understated. 这里 profound 的意思是？", "options": {"A": "省略含蓄的", "B": "深刻的", "C": "犀利的", "D": "简洁的"}, "answer": "B", "type": "高阶语境词义", "level": "雅思 9 挑战"}, {"question": "句子：The claim is couched in cautious language. 这里 couched 的意思是？", "options": {"A": "省略含蓄的", "B": "犀利的", "C": "以……表达", "D": "简洁的"}, "answer": "C", "type": "高阶语境词义", "level": "雅思 9 挑战"}, {"question": "句子：The argument turns on a subtle semantic distinction. 这里 turns on 的意思是？", "options": {"A": "省略含蓄的", "B": "犀利的", "C": "简洁的", "D": "取决于"}, "answer": "D", "type": "高阶语境词义", "level": "雅思 9 挑战"}]];
+
+    // 两种倒计时：前 10 题用 shortTimeLimit，后 10 题用 longTimeLimit。
+    const shortTimeLimit = 10;
+    const longTimeLimit = 20;
+
+    // 访问码由 Python 的 ACCESS_CODE 生成。
+    const accessCode = "test2026";
+
+    // Supabase 负责邮箱验证、登录和数据库。
+    // 为空时说明还没有配置数据库，页面会提醒先完成 Supabase 设置。
+    const supabaseUrl = "";
+    const supabaseAnonKey = "";
+    const hasSupabaseConfig = supabaseUrl.length > 0 && supabaseAnonKey.length > 0;
+
+    // 本机测试账号。没有配置 Supabase 时，可以先用它进入系统。
+    const testEmail = "test@example.com";
+    const testPassword = "123456";
+
+    // 测试结束后，每天推荐 20 个单词。
+    const dailyNewWordCount = 20;
+
+    // 艾宾浩斯复习间隔：第 2、3、5、8、16、31 天复习旧词。
+    // 这里写成 [1, 2, 4, 7, 15, 30] 是因为“明天”距离今天是 1 天。
+    const reviewDays = [1, 2, 4, 7, 15, 30];
+
+    // 不同等级对应不同难度的系统词库。
+    const systemWordBanks = {
+      "L0": ["apple", "book", "water", "food", "school", "teacher", "student", "happy", "sad", "big", "small", "red", "blue", "morning", "night", "family", "friend", "home", "open", "close"],
+      "L1": ["borrow", "travel", "healthy", "important", "because", "usually", "arrive", "practice", "remember", "choose", "different", "problem", "answer", "listen", "careful", "simple", "market", "holiday", "subject", "weather"],
+      "L2": ["efficient", "consequence", "benefit", "require", "support", "increase", "reduce", "compare", "context", "culture", "method", "effect", "improve", "resource", "evidence", "challenge", "average", "process", "response", "specific"],
+      "L3": ["ambiguous", "nuanced", "tentative", "substantial", "interpret", "criteria", "framework", "perspective", "assumption", "sustainable", "evaluate", "implication", "consistent", "capacity", "priority", "innovation", "contrast", "compound", "adapt", "reflect"],
+      "L4": ["cogent", "elliptical", "trenchant", "albeit", "mitigate", "corroborate", "delineate", "paradigm", "conflate", "salient", "pervasive", "equivocal", "exacerbate", "scrutinize", "plausible", "proliferate", "disparity", "inference", "contingent", "synthesis"]
+    };
+
+    // 下面这些变量保存当前用户的答题状态。
+    // 它们只存在用户自己的浏览器里，不会上传到服务器。
+    let accessGranted = false;
+    let loggedInEmail = "";
+    let currentUserId = "";
+    let userName = "";
+    let gender = "";
+    let currentIndex = 0;
+    let quizQuestions = [];
+    let correctCount = 0;
+    let answerTimes = [];
+    let wrongTypeCounts = {};
+    let questionStartTime = 0;
+    let remainingSeconds = shortTimeLimit;
+    let timerId = null;
+    let lastLevel = "";
+
+    const app = document.getElementById("app");
+    const supabaseClient = hasSupabaseConfig ? window.supabase.createClient(supabaseUrl, supabaseAnonKey) : null;
+
+    // 注册 service worker，让网页可以被手机浏览器“添加到主屏幕”。
+    // 如果注册失败也没关系，测试网页仍然可以正常使用。
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    }
+
+    function showAccessPage() {
+      // 显示访问码页面。用户输入正确访问码后，才进入测试。
+      stopTimer();
+      app.innerHTML = `
+        <h1>测试水平</h1>
+        <p class="meta">请输入访问码后开始测试。</p>
+        <label for="accessInput">访问码：</label>
+        <input id="accessInput" placeholder="请输入访问码">
+        <button class="primary" onclick="checkAccessCode()">进入测试</button>
+        <div class="error" id="accessError"></div>
+      `;
+      document.getElementById("accessInput").focus();
+    }
+
+    function checkAccessCode() {
+      // 检查访问码是否正确。
+      const accessInput = document.getElementById("accessInput");
+      const accessError = document.getElementById("accessError");
+
+      if (accessInput.value.trim() !== accessCode) {
+        accessError.textContent = "访问码不正确。";
+        return;
+      }
+
+      accessGranted = true;
+      showLoginPage();
+    }
+
+    function isValidEmail(email) {
+      // 简单检查邮箱格式，例如 name@example.com。
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function showLoginPage() {
+      // 显示邮箱密码登录页面，也可以在这里注册新账号。
+      if (!accessGranted) {
+        showAccessPage();
+        return;
+      }
+
+      stopTimer();
+      const loginTip = hasSupabaseConfig
+        ? "请使用邮箱和密码登录。第一次使用请先注册，然后去邮箱里点击确认链接。"
+        : `数据库还没有配置，先使用测试账号登录：${testEmail} / ${testPassword}`;
+
+      app.innerHTML = `
+        <h1>邮箱登录</h1>
+        <p class="meta">${loginTip}</p>
+        <label for="emailInput">邮箱：</label>
+        <input id="emailInput" type="email" placeholder="例如 name@example.com" value="${hasSupabaseConfig ? "" : testEmail}">
+        <label for="passwordInput">密码：</label>
+        <input id="passwordInput" type="password" placeholder="至少 6 位" value="${hasSupabaseConfig ? "" : testPassword}">
+        <button class="primary" onclick="loginAccount()">登录</button>
+        <button onclick="registerAccount()">注册新账号</button>
+        <div class="error" id="loginError"></div>
+      `;
+      document.getElementById("emailInput").focus();
+    }
+
+    function getLoginForm() {
+      // 统一读取邮箱、密码和错误提示元素。
+      return {
+        email: document.getElementById("emailInput").value.trim().toLowerCase(),
+        password: document.getElementById("passwordInput").value,
+        errorText: document.getElementById("loginError")
+      };
+    }
+
+    function checkLoginInput(email, password, errorText) {
+      // 登录和注册都需要先检查邮箱格式、密码长度。
+      if (!isValidEmail(email)) {
+        errorText.textContent = "请输入正确的邮箱格式。";
+        return false;
+      }
+
+      if (password.length < 6) {
+        errorText.textContent = "密码至少需要 6 位。";
+        return false;
+      }
+
+      return true;
+    }
+
+    async function registerAccount() {
+      // 注册账号：Supabase 会发送邮箱确认邮件。
+      const form = getLoginForm();
+
+      if (!checkLoginInput(form.email, form.password, form.errorText)) {
+        return;
+      }
+
+      if (!hasSupabaseConfig) {
+        form.errorText.textContent = `测试阶段不用注册，直接用 ${testEmail} / ${testPassword} 登录。`;
+        return;
+      }
+
+      form.errorText.textContent = "正在发送确认邮件...";
+      const result = await supabaseClient.auth.signUp({
+        email: form.email,
+        password: form.password,
+        options: {
+          emailRedirectTo: window.location.href.split("#")[0]
+        }
+      });
+
+      if (result.error) {
+        form.errorText.textContent = result.error.message;
+        return;
+      }
+
+      form.errorText.textContent = "确认邮件已发送。请打开邮箱点击确认链接，然后回来登录。";
+    }
+
+    async function loginAccount() {
+      // 登录账号：邮箱已经确认，并且密码正确，才能进入测试。
+      const form = getLoginForm();
+
+      if (!checkLoginInput(form.email, form.password, form.errorText)) {
+        return;
+      }
+
+      if (!hasSupabaseConfig) {
+        if (form.email !== testEmail || form.password !== testPassword) {
+          form.errorText.textContent = "测试账号或密码不正确。";
+          return;
+        }
+
+        currentUserId = "local-test-user";
+        loggedInEmail = testEmail;
+        showStartPage();
+        return;
+      }
+
+      form.errorText.textContent = "正在登录...";
+      const result = await supabaseClient.auth.signInWithPassword({
+        email: form.email,
+        password: form.password
+      });
+
+      if (result.error) {
+        form.errorText.textContent = result.error.message;
+        return;
+      }
+
+      currentUserId = result.data.user.id;
+      loggedInEmail = result.data.user.email || form.email;
+      showStartPage();
+    }
+
+    async function logoutAccount() {
+      // 退出当前账号，回到登录页面。
+      if (supabaseClient) {
+        await supabaseClient.auth.signOut();
+      }
+      currentUserId = "";
+      loggedInEmail = "";
+      userName = "";
+      gender = "";
+      stopTimer();
+      showLoginPage();
+    }
+
+    function isValidEnglishName(name) {
+      // 只允许英文字母和空格，避免用户输入中文名或奇怪符号。
+      return /^[A-Za-z ]+$/.test(name.trim());
+    }
+
+    function showStartPage() {
+      // 显示姓名和性别选择页面。
+      if (!accessGranted) {
+        showAccessPage();
+        return;
+      }
+
+      if (!loggedInEmail) {
+        showLoginPage();
+        return;
+      }
+
+      stopTimer();
+      app.innerHTML = `
+        <h1>测试水平</h1>
+        <p class="meta">当前登录邮箱：${loggedInEmail}</p>
+        <p class="meta">共 20 道题：每个难度档位有 20 道备选题，系统会随机抽取其中 1 道；前 10 题测单词，每题 10 秒；后 10 题测句子语境中的单词含义，每题 20 秒；难度从基础逐步增加到雅思 9 分挑战。</p>
+        <label for="nameInput">给自己取一个英文名吧：</label>
+        <input id="nameInput" placeholder="例如 Aily">
+        <label>请选择性别：</label>
+        <div class="options">
+          <button onclick="chooseGender('男')">A. 男</button>
+          <button onclick="chooseGender('女')">B. 女</button>
+        </div>
+        <div class="error" id="errorText"></div>
+        <button onclick="logoutAccount()">退出登录</button>
+      `;
+      document.getElementById("nameInput").focus();
+    }
+
+    function chooseGender(selectedGender) {
+      // 用户选择 A/B 性别后，正式初始化一场新测试。
+      const nameInput = document.getElementById("nameInput");
+      const errorText = document.getElementById("errorText");
+      const name = nameInput.value.trim();
+
+      if (!isValidEnglishName(name)) {
+        errorText.textContent = "英文名只能包含英文字母和空格。";
+        return;
+      }
+
+      userName = name;
+      gender = selectedGender;
+      currentIndex = 0;
+      quizQuestions = buildQuizQuestions();
+      correctCount = 0;
+      answerTimes = [];
+      wrongTypeCounts = {};
+      showQuestionPage();
+    }
+
+    function buildQuizQuestions() {
+      // 从每个题组随机抽 1 道题。
+      // 因为一共有 20 个题组，所以最终测试一定是 20 道题。
+      return questionGroups.map(group => {
+        const randomIndex = Math.floor(Math.random() * group.length);
+        return group[randomIndex];
+      });
+    }
+
+    function showQuestionPage() {
+      // 显示当前题目，并启动这一题的倒计时。
+      stopTimer();
+      const question = quizQuestions[currentIndex];
+      const timeLimit = getCurrentTimeLimit();
+      remainingSeconds = timeLimit;
+      questionStartTime = Date.now();
+
+      app.innerHTML = `
+        <div class="topline">
+          <div>第 ${currentIndex + 1} / ${quizQuestions.length} 题</div>
+          <div class="timer" id="timerText">剩余时间：${remainingSeconds} 秒</div>
+        </div>
+        <p class="meta">题型：${question.type}　难度：${question.level}</p>
+        <div class="question">${question.question}</div>
+        <div class="options">
+          <button onclick="submitAnswer('A')">A. ${question.options.A}</button>
+          <button onclick="submitAnswer('B')">B. ${question.options.B}</button>
+          <button onclick="submitAnswer('C')">C. ${question.options.C}</button>
+          <button onclick="submitAnswer('D')">D. ${question.options.D}</button>
+        </div>
+      `;
+
+      timerId = setInterval(updateTimer, 1000);
+    }
+
+    function updateTimer() {
+      // 每秒减少 1 秒。时间到就自动提交空答案，算作答错。
+      remainingSeconds -= 1;
+      document.getElementById("timerText").textContent = `剩余时间：${remainingSeconds} 秒`;
+
+      if (remainingSeconds <= 0) {
+        submitAnswer(null);
+      }
+    }
+
+    function stopTimer() {
+      // 切换页面或提交答案前，先停止旧计时器，防止多个计时器同时运行。
+      if (timerId !== null) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function getCurrentTimeLimit() {
+      // 第 1-10 题是单词题，每题 10 秒；第 11-20 题是句子题，每题 20 秒。
+      return currentIndex < 10 ? shortTimeLimit : longTimeLimit;
+    }
+
+    function submitAnswer(userAnswer) {
+      // 记录用户答案、答题时间、是否答对，然后进入下一题。
+      stopTimer();
+      const question = quizQuestions[currentIndex];
+      const timeLimit = getCurrentTimeLimit();
+      let spentTime = (Date.now() - questionStartTime) / 1000;
+
+      if (spentTime > timeLimit) {
+        spentTime = timeLimit;
+      }
+
+      answerTimes.push(spentTime);
+
+      if (userAnswer === question.answer) {
+        correctCount += 1;
+      } else {
+        if (!wrongTypeCounts[question.type]) {
+          wrongTypeCounts[question.type] = 0;
+        }
+        wrongTypeCounts[question.type] += 1;
+      }
+
+      currentIndex += 1;
+
+      if (currentIndex < quizQuestions.length) {
+        showQuestionPage();
+      } else {
+        showResultPage();
+      }
+    }
+
+    function getLevel(accuracy) {
+      // 根据正确率判断等级。
+      if (accuracy < 30) return "L0";
+      if (accuracy < 50) return "L1";
+      if (accuracy < 70) return "L2";
+      if (accuracy < 85) return "L3";
+      return "L4";
+    }
+
+    function getWeakTypes() {
+      // 找出错得最多的题型，作为薄弱题型。
+      const entries = Object.entries(wrongTypeCounts);
+      if (entries.length === 0) return [];
+
+      let maxWrong = Math.max(...entries.map(item => item[1]));
+      return entries.filter(item => item[1] === maxWrong).map(item => item[0]);
+    }
+
+    async function saveTestResultToDatabase(result) {
+      // 把测试结果写入 Supabase 数据库。
+      // 如果网络失败，不影响用户看结果，只在控制台显示错误。
+      if (!supabaseClient || !currentUserId) {
+        return;
+      }
+
+      const response = await supabaseClient.from("test_results").insert({
+        user_id: currentUserId,
+        email: loggedInEmail,
+        english_name: userName,
+        gender: gender,
+        level: result.level,
+        accuracy: result.accuracy,
+        average_time: result.averageTime,
+        weak_types: result.weakTypes,
+        answer_times: answerTimes
+      });
+
+      if (response.error) {
+        console.warn("保存测试结果失败：", response.error.message);
+      }
+    }
+
+    async function saveWordPlanToDatabase(words, source) {
+      // 把每天的背词计划写入 Supabase 数据库。
+      if (!supabaseClient || !currentUserId) {
+        return;
+      }
+
+      const response = await supabaseClient.from("word_plans").upsert(
+        {
+          user_id: currentUserId,
+          email: loggedInEmail,
+          date: getTodayKey(),
+          level: lastLevel,
+          source: source,
+          words: words
+        },
+        { onConflict: "user_id,date" }
+      );
+
+      if (response.error) {
+        console.warn("保存背词计划失败：", response.error.message);
+      }
+    }
+
+    function getSuggestion(level, weakTypes) {
+      // 根据等级和薄弱题型，生成下一步学习建议。
+      const weakText = weakTypes.length > 0 ? weakTypes.join("、") : "暂无明显薄弱题型";
+      const suggestions = {
+        "L0": "建议先学习最常见的基础单词，每天少量反复记忆。",
+        "L1": "建议继续扩大基础词汇量，并用简单例句理解单词。",
+        "L2": "已经有一定词汇基础，建议开始练习一词多义和常见搭配。",
+        "L3": "词义理解较好，建议多读短文，在真实语境中判断单词含义。",
+        "L4": "表现很好，建议阅读雅思 8-9 分段文章，训练抽象词义和复杂语境判断。"
+      };
+      return suggestions[level] + " 当前可重点关注：" + weakText + "。";
+    }
+
+    function getDailyWordPlan(level) {
+      // 根据等级生成每天 20 个单词的大方向。
+      const plans = {
+        "L0": "每天 20 个入门高频词，例如生活、数字、颜色、食物类单词。",
+        "L1": "每天 20 个基础常用词，例如校园、家庭、日常动作类单词。",
+        "L2": "每天 20 个中级核心词，例如常见搭配、一词多义和阅读高频词。",
+        "L3": "每天 20 个进阶学术词，例如抽象名词、态度词和议论文常用词。",
+        "L4": "每天 20 个雅思 8-9 分难度词，例如精确表达、学术写作和复杂语境词。"
+      };
+      return plans[level];
+    }
+
+    function getTodayKey() {
+      // 生成今天的日期字符串，例如 2026-05-27。
+      const today = new Date();
+      const year = today.getFullYear();
+      const month = String(today.getMonth() + 1).padStart(2, "0");
+      const day = String(today.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function getStorageKey() {
+      // 每个邮箱使用一个单独的本地存储 key，避免不同用户互相覆盖背词记录。
+      return "wordPlans:" + loggedInEmail.toLowerCase();
+    }
+
+    function loadWordPlans() {
+      // 从浏览器 localStorage 读取以前保存的背词记录。
+      const saved = localStorage.getItem(getStorageKey());
+
+      if (!saved) {
+        return [];
+      }
+
+      try {
+        return JSON.parse(saved);
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function saveWordPlans(plans) {
+      // 把背词记录保存到浏览器 localStorage。
+      localStorage.setItem(getStorageKey(), JSON.stringify(plans));
+    }
+
+    function daysBetween(startDate, endDate) {
+      // 计算两个日期之间相差几天，用来判断今天该不该复习旧词。
+      const start = new Date(startDate + "T00:00:00");
+      const end = new Date(endDate + "T00:00:00");
+      return Math.round((end - start) / 86400000);
+    }
+
+    function getDueReviewWords() {
+      // 按艾宾浩斯间隔，找出今天应该复习的旧单词。
+      const today = getTodayKey();
+      const plans = loadWordPlans();
+      let reviewWords = [];
+
+      for (const plan of plans) {
+        const dayGap = daysBetween(plan.date, today);
+
+        if (reviewDays.includes(dayGap)) {
+          reviewWords = reviewWords.concat(plan.words);
+        }
+      }
+
+      return reviewWords;
+    }
+
+    function getSystemWords(level) {
+      // 从系统词库里取出当前等级对应的 20 个新词。
+      return systemWordBanks[level].slice(0, dailyNewWordCount);
+    }
+
+    function formatWords(words) {
+      // 把单词数组显示成“apple、book、water”这种文字。
+      if (words.length === 0) {
+        return "暂无需要复习的旧词。";
+      }
+
+      return words.join("、");
+    }
+
+    function saveTodayWords(words, source) {
+      // 保存今天的新词。如果今天已经保存过，会先覆盖旧记录。
+      const today = getTodayKey();
+      const plans = loadWordPlans().filter(plan => plan.date !== today);
+      plans.push({
+        date: today,
+        level: lastLevel,
+        source: source,
+        words: words
+      });
+      saveWordPlans(plans);
+      saveWordPlanToDatabase(words, source);
+      showWordPlanPage("今日单词已保存。明天打开本页面时，会提醒你复习今天的 20 个单词。");
+    }
+
+    function useSystemWords() {
+      // 用户选择 A：使用系统按等级推荐的 20 个单词。
+      saveTodayWords(getSystemWords(lastLevel), "系统词库");
+    }
+
+    function useCustomWords() {
+      // 用户选择 B：自己输入今天要背的单词，最多保存 20 个。
+      const input = document.getElementById("customWords");
+      const errorText = document.getElementById("wordError");
+      const words = input.value
+        .split(/[\s,，、]+/)
+        .map(word => word.trim())
+        .filter(word => word.length > 0)
+        .slice(0, dailyNewWordCount);
+
+      if (words.length === 0) {
+        errorText.textContent = "请至少输入 1 个单词。";
+        return;
+      }
+
+      saveTodayWords(words, "自己设置");
+    }
+
+    function showWordPlanPage(message = "") {
+      // 显示今日背词页面：旧词复习 + 今日新词选择。
+      const reviewWords = getDueReviewWords();
+      const systemWords = getSystemWords(lastLevel);
+      const messageHtml = message ? `<div class="study-box">${message}</div>` : "";
+
+      app.innerHTML = `
+        <h1>今日背词计划</h1>
+        <p class="meta">根据你的等级 ${lastLevel}，每天学习 ${dailyNewWordCount} 个新词。单词数量固定，难度跟随等级变化。</p>
+        <div class="study-box">今日需要复习的旧词：
+${formatWords(reviewWords)}
 
 艾宾浩斯复习节奏：
-第 2 天、第 3 天、第 5 天、第 8 天、第 16 天、第 31 天复习之前学过的单词。</div><label>选择今天的新词来源：</label><div class="options"><button onclick="useSystemWords()">A. 使用系统词库：${s.join("、")}</button><button onclick="document.getElementById('customArea').style.display='block'">B. 自己设置单词</button></div><div id="customArea" style="display:none"><label for="customWords">请输入今天要背的单词，最多 20 个：</label><textarea id="customWords" placeholder="例如：apple&#10;borrow&#10;consequence"></textarea><button class="primary" onclick="useCustomWords()">保存自己设置的单词</button><div class="error" id="wordError"></div></div>${mh}<button class="primary" onclick="showStartPage()">返回测试</button>`}function showResultPage(){let acc=correctCount/quizQuestions.length*100,avg=answerTimes.reduce((a,b)=>a+b,0)/answerTimes.length,level=getLevel(acc),w=getWeakTypes();lastLevel=level;app.innerHTML=`<h1>测试结果</h1><div class="result">英文名：${userName}
+第 2 天、第 3 天、第 5 天、第 8 天、第 16 天、第 31 天复习之前学过的单词。</div>
+        <label>选择今天的新词来源：</label>
+        <div class="options">
+          <button onclick="useSystemWords()">A. 使用系统词库：${systemWords.join("、")}</button>
+          <button onclick="document.getElementById('customArea').style.display = 'block'">B. 自己设置单词</button>
+        </div>
+        <div id="customArea" style="display:none">
+          <label for="customWords">请输入今天要背的单词，最多 20 个：</label>
+          <textarea id="customWords" placeholder="例如：apple&#10;borrow&#10;consequence"></textarea>
+          <button class="primary" onclick="useCustomWords()">保存自己设置的单词</button>
+          <div class="error" id="wordError"></div>
+        </div>
+        ${messageHtml}
+        <button class="primary" onclick="showStartPage()">返回测试</button>
+      `;
+    }
+
+    function showResultPage() {
+      // 统计结果：正确率、平均答题时间、等级、薄弱题型和学习建议。
+      const accuracy = correctCount / quizQuestions.length * 100;
+      const averageTime = answerTimes.reduce((a, b) => a + b, 0) / answerTimes.length;
+      const level = getLevel(accuracy);
+      const weakTypes = getWeakTypes();
+      const weakText = weakTypes.length > 0 ? weakTypes.join("、") : "暂无";
+      const suggestion = getSuggestion(level, weakTypes);
+      const dailyWordPlan = getDailyWordPlan(level);
+      lastLevel = level;
+      saveTestResultToDatabase({
+        level: level,
+        accuracy: Number(accuracy.toFixed(1)),
+        averageTime: Number(averageTime.toFixed(1)),
+        weakTypes: weakTypes
+      });
+
+      app.innerHTML = `
+        <h1>测试结果</h1>
+        <div class="result">登录邮箱：${loggedInEmail}
+英文名：${userName}
 性别：${gender}
 用户等级：${level}
-正确率：${acc.toFixed(1)}%
-平均答题时间：${avg.toFixed(1)} 秒
-薄弱题型：${w.length?w.join("、"):"暂无"}
-每日单词计划：${getDailyWordPlan(level)}
+正确率：${accuracy.toFixed(1)}%
+平均答题时间：${averageTime.toFixed(1)} 秒
+薄弱题型：${weakText}
+每日单词计划：${dailyWordPlan}
 
 下一步学习建议：
-${getSuggestion(level,w)}</div><button class="primary" onclick="showWordPlanPage()">生成今日背词计划</button><button class="primary" onclick="showStartPage()">重新测试</button>`}showAccessPage();</script></body></html>
+${suggestion}</div>
+        <button class="primary" onclick="showWordPlanPage()">生成今日背词计划</button>
+        <button class="primary" onclick="showStartPage()">重新测试</button>
+      `;
+    }
+
+    showAccessPage();
+  </script>
+</body>
+</html>
